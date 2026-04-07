@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homenz · Digital-Core — Campaign Hub 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,900&family=Barlow:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:      #0a0a0a;
+  --bg2:     #111111;
+  --bg3:     #161616;
+  --bg4:     #1c1c1c;
+  --border:  #222222;
+  --border2: #2e2e2e;
+  --text:    #e0e0e0;
+  --text2:   #888888;
+  --text3:   #444444;
+  --white:   #ffffff;
+  --lime:    #b8ff00;
+  --lime2:   #96d400;
+  --lime-dim:#b8ff0022;
+  --lime-mid:#b8ff0044;
+  --meta:    #1877F2;
+  --tiktok:  #cccccc;
+  --pmax:    #4285F4;
+  --search:  #34A853;
+  --prog:    #8b5cf6;
+  --red:     #ff3b3b;
+  --amber:   #ffb300;
+  --green:   #22c55e;
+  --nav-w:   240px;
+  --font-head: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:14px;
+  line-height:1.6;
+  display:flex;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── SIDEBAR ─────────────────────────────────────────────────── */
+#sidebar{
+  position:fixed;top:0;left:0;
+  width:var(--nav-w);height:100vh;
+  background:#000;
+  border-right:1px solid var(--border);
+  display:flex;flex-direction:column;
+  z-index:100;overflow-y:auto;overflow-x:hidden;
+}
+#sidebar::-webkit-scrollbar{width:2px}
+#sidebar::-webkit-scrollbar-thumb{background:var(--border2)}
+
+.sidebar-brand{
+  padding:24px 20px 20px;
+  border-bottom:1px solid var(--border);
+}
+.brand-badge{
+  font-family:var(--font-mono);
+  font-size:8px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--lime);margin-bottom:10px;display:block;
+}
+.brand-title{
+  font-family:var(--font-head);
+  font-size:26px;font-weight:900;
+  color:var(--white);line-height:1;
+  text-transform:uppercase;letter-spacing:.02em;
+}
+.brand-title em{color:var(--lime);font-style:normal}
+.brand-sub{
+  font-family:var(--font-mono);
+  font-size:9px;color:var(--text3);
+  margin-top:6px;letter-spacing:.08em;
+}
+
+.nav-section{padding:0;flex:1}
+.nav-group-label{
+  font-family:var(--font-mono);
+  font-size:8px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--text3);
+  padding:18px 20px 6px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 20px;
+  color:var(--text2);
+  font-family:var(--font-body);
+  font-size:12.5px;font-weight:500;
+  cursor:pointer;
+  transition:all .15s;
+  border-left:2px solid transparent;
+  text-decoration:none;
+}
+.nav-item:hover{background:var(--bg3);color:var(--white);border-left-color:var(--border2)}
+.nav-item.active{color:var(--lime);background:var(--lime-dim);border-left-color:var(--lime)}
+.nav-item .nav-icon{font-size:12px;flex-shrink:0}
+.nav-channel-item{
+  display:flex;align-items:center;gap:8px;
+  padding:7px 20px 7px 30px;
+  color:var(--text3);
+  font-size:12px;font-weight:500;
+  cursor:pointer;transition:all .15s;
+  border-left:2px solid transparent;
+  text-decoration:none;
+}
+.nav-channel-item:hover{color:var(--white);background:var(--bg3)}
+.nav-channel-item.active{color:var(--lime);border-left-color:var(--lime)40}
+.sidebar-footer{
+  padding:14px 20px;border-top:1px solid var(--border);
+  font-family:var(--font-mono);font-size:9px;color:var(--text3);
+}
+
+/* ── MAIN ─────────────────────────────────────────────────────── */
+#main{margin-left:var(--nav-w);flex:1;min-height:100vh}
+
+.section{
+  display:none;padding:44px 48px;min-height:100vh;
+  animation:fadeIn .25s ease;
+}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ── PAGE HEADER ──────────────────────────────────────────────── */
+.page-header{margin-bottom:36px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+.page-eyebrow{
+  font-family:var(--font-mono);
+  font-size:9px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--lime);margin-bottom:10px;
+}
+.page-title{
+  font-family:var(--font-head);
+  font-size:52px;font-weight:900;line-height:.95;
+  color:var(--white);text-transform:uppercase;
+  margin-bottom:10px;letter-spacing:.01em;
+}
+.page-desc{font-size:13.5px;color:var(--text2);max-width:560px;line-height:1.7}
+
+/* ── HERO ─────────────────────────────────────────────────────── */
+#home .hero{
+  background:#000;
+  border:1px solid var(--border);
+  border-radius:1px;
+  padding:44px 48px;
+  margin-bottom:32px;
+  position:relative;overflow:hidden;
+}
+#home .hero::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--lime);
+}
+#home .hero::after{
+  content:'HOMENZ';
+  position:absolute;right:40px;bottom:-20px;
+  font-family:var(--font-head);font-size:140px;font-weight:900;
+  text-transform:uppercase;
+  color:var(--white);opacity:.03;line-height:1;
+  pointer-events:none;user-select:none;
+}
+.hero-label{
+  font-family:var(--font-mono);
+  font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--lime);margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.hero-label::before{content:'';width:24px;height:1px;background:var(--lime)}
+.hero-title{
+  font-family:var(--font-head);
+  font-size:64px;font-weight:900;text-transform:uppercase;
+  line-height:.92;color:var(--white);letter-spacing:.01em;
+  margin-bottom:14px;
+}
+.hero-title em{color:var(--lime);font-style:normal}
+.hero-sub{color:var(--text2);font-size:14px;max-width:480px;line-height:1.7;margin-bottom:28px}
+.hero-meta{display:flex;gap:36px;flex-wrap:wrap}
+.hero-stat-val{
+  font-family:var(--font-head);
+  font-size:34px;font-weight:900;color:var(--white);
+  line-height:1;text-transform:uppercase;
+}
+.hero-stat-label{
+  font-family:var(--font-mono);font-size:9px;color:var(--text3);
+  text-transform:uppercase;letter-spacing:.1em;margin-top:2px;
+}
+
+/* ── HUB CARDS ────────────────────────────────────────────────── */
+.hub-cards{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--border);
+  margin-bottom:32px;border:1px solid var(--border);
+}
+.hub-card{
+  background:var(--bg);
+  padding:24px 20px;
+  cursor:pointer;transition:background .15s;
+  position:relative;overflow:hidden;
+}
+.hub-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--card-color,var(--lime));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .2s ease;
+}
+.hub-card:hover{background:var(--bg3)}
+.hub-card:hover::before{transform:scaleX(1)}
+.hub-card-num{
+  font-family:var(--font-head);font-size:48px;font-weight:900;
+  color:var(--border2);line-height:1;margin-bottom:10px;
+  transition:color .15s;
+}
+.hub-card:hover .hub-card-num{color:var(--card-color,var(--lime))}
+.hub-card-title{
+  font-family:var(--font-head);font-size:16px;font-weight:700;
+  color:var(--white);text-transform:uppercase;
+  letter-spacing:.04em;margin-bottom:6px;
+}
+.hub-card-desc{font-size:11.5px;color:var(--text2);line-height:1.5}
+.hub-card-cta{
+  margin-top:14px;font-family:var(--font-mono);font-size:9px;
+  color:var(--text3);text-transform:uppercase;letter-spacing:.12em;
+  transition:color .15s;
+}
+.hub-card:hover .hub-card-cta{color:var(--lime)}
+
+/* ── BUDGET BARS ──────────────────────────────────────────────── */
+.budget-summary{
+  background:#000;border:1px solid var(--border);
+  padding:24px 28px;margin-bottom:24px;
+}
+.budget-summary-title{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--text3);margin-bottom:20px;
+}
+.budget-bars{display:flex;flex-direction:column;gap:10px}
+.budget-row{display:flex;align-items:center;gap:14px}
+.budget-row-label{
+  font-size:12px;color:var(--text2);width:160px;flex-shrink:0;
+  display:flex;align-items:center;gap:8px;font-weight:500;
+}
+.ch-dot{width:6px;height:6px;flex-shrink:0;background:var(--dot-color,#fff)}
+.budget-bar-wrap{flex:1;position:relative;height:4px;background:var(--bg4)}
+.budget-bar{height:100%;background:var(--bar-color,var(--lime));transition:width .8s cubic-bezier(.16,1,.3,1)}
+.budget-row-val{font-family:var(--font-mono);font-size:11px;color:var(--white);width:80px;text-align:right;flex-shrink:0;font-weight:500}
+.budget-row-pct{font-family:var(--font-mono);font-size:10px;color:var(--text3);width:32px;text-align:right;flex-shrink:0}
+
+/* ── DATA CARD ────────────────────────────────────────────────── */
+.data-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  overflow:hidden;margin-bottom:20px;
+}
+.data-card-header{
+  padding:16px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.data-card-title{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--text3);
+}
+.data-card-sub{font-size:12px;color:var(--text2);margin-top:2px}
+
+/* ── TABLE ────────────────────────────────────────────────────── */
+table.dt{width:100%;border-collapse:collapse;font-size:12.5px}
+table.dt thead th{
+  padding:9px 16px;text-align:left;
+  font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--text3);
+  border-bottom:1px solid var(--border);white-space:nowrap;
+  background:var(--bg3);
+}
+table.dt thead th:first-child{padding-left:20px}
+table.dt thead th:last-child{padding-right:20px}
+table.dt tbody tr{border-bottom:1px solid var(--border);transition:background .1s}
+table.dt tbody tr:last-child{border-bottom:none}
+table.dt tbody tr:hover{background:var(--bg3)}
+table.dt tbody td{padding:10px 16px;color:var(--text);vertical-align:top;line-height:1.5}
+table.dt tbody td:first-child{padding-left:20px}
+table.dt tbody td:last-child{padding-right:20px}
+.td-label{font-weight:700;color:var(--white)}
+.td-mono{font-family:var(--font-mono);font-size:11px;color:var(--text2)}
+.td-dim{font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--lime)}
+.td-small{font-size:11px;color:var(--text2)}
+.td-note{font-size:11px;color:var(--text3);font-style:italic}
+.table-scroll{overflow-x:auto}
+.table-scroll table{min-width:600px}
+
+/* ── BADGE ────────────────────────────────────────────────────── */
+.badge{
+  display:inline-flex;align-items:center;
+  padding:2px 8px;
+  font-family:var(--font-mono);font-size:8.5px;
+  letter-spacing:.06em;text-transform:uppercase;
+}
+.badge-red{background:#ff3b3b18;color:#ff7070}
+.badge-amber{background:#ffb30018;color:#ffcc44}
+.badge-green{background:#b8ff0020;color:var(--lime)}
+.badge-blue{background:#4285F420;color:#74a9ff}
+.badge-purple{background:#8b5cf620;color:#b09dff}
+.badge-gray{background:var(--bg4);color:var(--text3)}
+
+/* ── STATUS BADGES ────────────────────────────────────────────── */
+.status-alta{display:inline-flex;padding:2px 8px;font-family:var(--font-mono);font-size:8.5px;background:#ff3b3b18;color:#ff7070}
+.status-obrig{display:inline-flex;padding:2px 8px;font-family:var(--font-mono);font-size:8.5px;background:#b8ff0020;color:var(--lime)}
+.status-recom{display:inline-flex;padding:2px 8px;font-family:var(--font-mono);font-size:8.5px;background:#4285F420;color:#74a9ff}
+.status-opt{display:inline-flex;padding:2px 8px;font-family:var(--font-mono);font-size:8.5px;background:var(--bg4);color:var(--text3)}
+
+/* ── TIMELINE ─────────────────────────────────────────────────── */
+.timeline{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);margin-bottom:20px;
+}
+.phase-block{background:var(--bg2);padding:20px}
+.phase-num{font-family:var(--font-mono);font-size:8.5px;color:var(--text3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.phase-days{font-family:var(--font-head);font-size:28px;font-weight:900;color:var(--lime);text-transform:uppercase;margin-bottom:2px}
+.phase-name{font-size:12px;font-weight:700;color:var(--white);margin-bottom:6px;text-transform:uppercase;font-family:var(--font-head);letter-spacing:.04em}
+.phase-desc{font-size:11px;color:var(--text2);line-height:1.6}
+
+/* ── CHANNEL HERO ─────────────────────────────────────────────── */
+.channel-hero{
+  display:flex;align-items:flex-start;gap:20px;
+  background:#000;border:1px solid var(--border);
+  padding:24px 28px;margin-bottom:20px;
+  position:relative;overflow:hidden;
+}
+.channel-hero::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--ch-color,var(--lime));
+}
+.channel-color-bar{width:3px;background:var(--ch-color,var(--lime));align-self:stretch;flex-shrink:0}
+.channel-hero-content{flex:1}
+.channel-hero-title{
+  font-family:var(--font-head);font-size:28px;font-weight:900;
+  color:var(--white);text-transform:uppercase;margin-bottom:4px;letter-spacing:.02em;
+}
+.channel-hero-meta{display:flex;flex-wrap:wrap;gap:24px;margin-top:14px}
+.channel-stat-val{font-family:var(--font-head);font-size:22px;font-weight:900;color:var(--white);line-height:1}
+.channel-stat-label{font-family:var(--font-mono);font-size:8.5px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-top:2px}
+
+/* ── RISK ─────────────────────────────────────────────────────── */
+.risk-grid{display:flex;flex-direction:column;gap:6px;padding:16px 20px}
+.risk-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:10px 14px;background:var(--bg3);border-left:3px solid var(--risk-color,var(--border2));
+}
+.risk-label{font-size:12.5px;font-weight:600;color:var(--text);flex:1}
+.risk-mit{font-size:11px;color:var(--text2);margin-top:2px}
+
+/* ── KPI GRID ─────────────────────────────────────────────────── */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1px;background:var(--border);padding:0}
+.kpi-card{background:var(--bg2);padding:16px}
+.kpi-name{font-family:var(--font-mono);font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
+.kpi-val{font-family:var(--font-head);font-size:24px;font-weight:900;color:var(--lime);line-height:1.1;margin-bottom:4px;text-transform:uppercase}
+.kpi-action{font-size:10px;color:var(--text3);font-style:italic}
+
+/* ── PLACEMENT CARDS ──────────────────────────────────────────── */
+.placement-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1px;background:var(--border);padding:0;margin:0}
+.placement-card{background:var(--bg2);padding:14px 16px;transition:background .1s}
+.placement-card:hover{background:var(--bg3)}
+.placement-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
+.placement-card-format{font-weight:700;color:var(--white);font-size:12.5px;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.04em}
+.placement-card-dims{font-family:var(--font-mono);font-size:10px;color:var(--lime);margin:4px 0 6px}
+.placement-meta-pill{font-family:var(--font-mono);font-size:8.5px;padding:2px 7px;background:var(--bg4);color:var(--text3);margin-right:4px;margin-bottom:4px;display:inline-block}
+.placement-card-note{font-size:10.5px;color:var(--text3);margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-style:italic;line-height:1.5}
+
+/* ── COPY SLOT ────────────────────────────────────────────────── */
+.copy-slot{border:1px solid var(--border);margin-bottom:10px}
+.copy-slot-header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg3);border-bottom:1px solid var(--border)}
+.copy-slot-name{font-weight:700;font-size:12.5px;color:var(--white);font-family:var(--font-head);text-transform:uppercase;letter-spacing:.04em}
+.copy-slot-limit{font-family:var(--font-mono);font-size:9.5px;color:var(--lime)}
+.copy-slot-body{padding:12px 14px}
+.copy-slot-example{font-size:12.5px;color:var(--text);line-height:1.6;border-left:2px solid var(--lime);padding-left:12px;margin-bottom:6px}
+.copy-slot-note{font-size:10.5px;color:var(--text3);font-style:italic}
+
+/* ── CHECKLIST ────────────────────────────────────────────────── */
+.checklist-group-header{
+  padding:9px 20px;font-family:var(--font-mono);font-size:8.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--lime);
+  background:var(--lime-dim);border-bottom:1px solid var(--lime-mid);
+  border-left:3px solid var(--lime);
+}
+.checklist-row{
+  display:grid;grid-template-columns:155px 1fr 110px 80px 100px 90px;
+  border-bottom:1px solid var(--border);transition:background .1s;
+}
+.checklist-row:hover{background:var(--bg3)}
+.checklist-row:last-child{border-bottom:none}
+.checklist-cell{padding:10px 12px;font-size:12px;color:var(--text);display:flex;align-items:center;border-right:1px solid var(--border);line-height:1.4}
+.checklist-cell:last-child{border-right:none}
+.checklist-item-name{font-weight:700;color:var(--white);font-size:12.5px}
+.checklist-item-desc{font-size:10.5px;color:var(--text3);margin-top:3px;font-style:italic;line-height:1.4}
+.cl-status{display:inline-flex;align-items:center;justify-content:center;padding:3px 8px;font-family:var(--font-mono);font-size:8px;white-space:nowrap;cursor:pointer;transition:all .15s;width:100%;letter-spacing:.04em}
+.cl-verde{background:#b8ff0020;color:var(--lime)}
+.cl-andamento{background:#ffb30020;color:#ffcc44}
+.cl-pendente{background:#ff3b3b18;color:#ff7070}
+.cl-block{display:inline-flex;padding:2px 8px;font-family:var(--font-mono);font-size:8.5px;background:#ff3b3b18;color:#ff7070}
+.cl-noblock{display:inline-flex;padding:2px 8px;font-family:var(--font-mono);font-size:8.5px;background:var(--bg4);color:var(--text3)}
+.progress-wrap{background:var(--bg4);height:4px;flex:1;overflow:hidden}
+.progress-bar{height:100%;background:var(--lime);transition:width .6s cubic-bezier(.16,1,.3,1)}
+
+/* ── SCENARIO ─────────────────────────────────────────────────── */
+.scenario-header{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;background:var(--bg3);overflow:hidden}
+.scenario-col-header{padding:10px 14px;font-family:var(--font-mono);font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);border-right:1px solid var(--border)}
+.scenario-col-header:last-child{border-right:none}
+.scenario-row{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-top:1px solid var(--border)}
+.scenario-cell{padding:11px 14px;font-size:12.5px;color:var(--text);border-right:1px solid var(--border);display:flex;align-items:center}
+.scenario-cell:last-child{border-right:none}
+.scenario-cell.metric{font-weight:700;color:var(--white);font-size:12px;font-family:var(--font-head);text-transform:uppercase;letter-spacing:.02em}
+.scenario-cell.cons{color:#ffb300;font-family:var(--font-mono);font-weight:600}
+.scenario-cell.base{color:var(--lime);font-family:var(--font-mono);font-weight:700;font-size:14px}
+.scenario-cell.otim{color:#74a9ff;font-family:var(--font-mono);font-weight:600}
+
+/* ── UTM ──────────────────────────────────────────────────────── */
+.utm-code{font-family:var(--font-mono);font-size:10px;background:var(--bg3);border:1px solid var(--border);padding:16px 18px;color:var(--lime);line-height:2;word-break:break-all}
+.utm-param{color:#74a9ff}.utm-val{color:var(--lime)}
+
+/* ── ATTRIB ───────────────────────────────────────────────────── */
+.attrib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);padding:0}
+.attrib-card{background:var(--bg2);padding:16px}
+.attrib-card-platform{font-family:var(--font-head);font-weight:700;font-size:15px;color:var(--white);text-transform:uppercase;margin-bottom:2px;letter-spacing:.04em}
+.attrib-card-model{font-family:var(--font-mono);font-size:9px;color:var(--lime);margin-bottom:10px;letter-spacing:.06em}
+.attrib-card-desc{font-size:11.5px;color:var(--text2);line-height:1.6}
+.attrib-card-alert{font-size:10.5px;color:#ffb300;margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-style:italic}
+.janela-pill{display:inline-flex;padding:2px 8px;font-family:var(--font-mono);font-size:8.5px;margin-right:4px}
+.jp-click{background:#b8ff0020;color:var(--lime)}
+.jp-view{background:#4285F420;color:#74a9ff}
+.jp-off{background:#ff3b3b18;color:#ff7070}
+
+/* ── SECTION SEPARATOR ────────────────────────────────────────── */
+.section-sep{height:1px;background:var(--border);margin:28px 0}
+
+/* ── SCROLL TOP ───────────────────────────────────────────────── */
+#scrolltop{
+  position:fixed;bottom:24px;right:24px;
+  width:34px;height:34px;
+  background:var(--lime);color:#000;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;opacity:0;pointer-events:none;
+  transition:opacity .2s;z-index:200;
+  font-weight:900;font-size:14px;
+}
+#scrolltop.show{opacity:1;pointer-events:all}
+#scrolltop:hover{background:var(--lime2)}
+</style>
+</head>
+<body>
+
+<nav id="sidebar">
+  <div class="sidebar-brand">
+    <span class="brand-badge">&#x25CF; Campaign Hub 2026</span>
+    <div class="brand-title">HOMENZ<br><em>DIGITAL</em><br>CORE</div>
+    <div class="brand-sub">R$ 65K &middot; 5 CANAIS &middot; 30 DIAS</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-group-label">Vis&atilde;o Geral</div>
+    <a class="nav-item active" onclick="show('home')"><span class="nav-icon">&#x25A0;</span> Dashboard</a>
+    <div class="nav-group-label">Plano de M&iacute;dia</div>
+    <a class="nav-item" onclick="show('plano')"><span class="nav-icon">&#x25B6;</span> Resumo Executivo</a>
+    <a class="nav-item" onclick="show('faseamento')"><span class="nav-icon">&#x25B6;</span> Faseamento 30 dias</a>
+    <div class="nav-group-label">Plano T&aacute;tico</div>
+    <a class="nav-channel-item" onclick="show('meta')">&#x25CF; Meta Ads</a>
+    <a class="nav-channel-item" onclick="show('tiktok')">&#x25CF; TikTok Ads</a>
+    <a class="nav-channel-item" onclick="show('pmax')">&#x25CF; Google PMax</a>
+    <a class="nav-channel-item" onclick="show('search')">&#x25CF; Google Search</a>
+    <a class="nav-channel-item" onclick="show('prog')">&#x25CF; Program&aacute;tica</a>
+    <div class="nav-group-label">Desdobramento Criativo</div>
+    <a class="nav-item" onclick="show('placements')"><span class="nav-icon">&#x25B6;</span> Placement Chart</a>
+    <a class="nav-item" onclick="show('copyslots')"><span class="nav-icon">&#x25B6;</span> Copy Slots</a>
+    <a class="nav-item" onclick="show('criativo')"><span class="nav-icon">&#x25B6;</span> Diretrizes Criativas</a>
+    <div class="nav-group-label">Kickoff Pack</div>
+    <a class="nav-item" onclick="show('checklist')"><span class="nav-icon">&#x25B6;</span> Pr&eacute;-Launch Checklist</a>
+    <a class="nav-item" onclick="show('atribuicao')"><span class="nav-icon">&#x25B6;</span> Modelo de Atribui&ccedil;&atilde;o</a>
+    <a class="nav-item" onclick="show('metas')"><span class="nav-icon">&#x25B6;</span> Metas M&ecirc;s 1</a>
+    <a class="nav-item" onclick="show('utm')"><span class="nav-icon">&#x25B6;</span> UTM Framework</a>
+  </div>
+  <div class="sidebar-footer">HOMENZ &middot; DIGITAL-CORE<br>M&Iacute;DIA 2026 &middot; CONFIDENCIAL</div>
+</nav>
+
+<main id="main">
+
+<!-- ════ HOME ════ -->
+<section id="home" class="section active">
+  <div class="hero">
+    <div class="hero-label">Campaign Hub · 2026</div>
+    <div class="hero-title">Homenz<br><em>Digital-Core</em></div>
+    <div class="hero-sub">Hub centralizado com plano estratégico, plano tático por canal e desdobramento criativo completo para agência de produção.</div>
+    <div class="hero-meta">
+      <div class="hero-stat">
+        <div class="hero-stat-val">R$ 65k</div>
+        <div class="hero-stat-label">Budget Bruto</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">R$ 58,5k</div>
+        <div class="hero-stat-label">Budget Net</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">5</div>
+        <div class="hero-stat-label">Canais Ativos</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">50</div>
+        <div class="hero-stat-label">Formatos Mapeados</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-val">30 dias</div>
+        <div class="hero-stat-label">Ciclo Inicial</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hub-cards">
+    <div class="hub-card" style="--card-color:var(--lime)" onclick="show('plano')">
+      <div class="hub-card-num">01</div>
+      <div class="hub-card-title">Plano de Mídia</div>
+      <div class="hub-card-desc">Alocação estratégica por canal, distribuição de budget, KPIs e lógica de demand generation.</div>
+      <div class="hub-card-cta">Acessar →</div>
+    </div>
+    <div class="hub-card" style="--card-color:#4285F4" onclick="show('meta')">
+      <div class="hub-card-num">02</div>
+      <div class="hub-card-title">Plano Tático</div>
+      <div class="hub-card-desc">Estrutura de campanha por canal com bid strategy, audiências, riscos e metas de performance.</div>
+      <div class="hub-card-cta">Acessar →</div>
+    </div>
+    <div class="hub-card" style="--card-color:#8b5cf6" onclick="show('placements')">
+      <div class="hub-card-num">03</div>
+      <div class="hub-card-title">Desdobramento Criativo</div>
+      <div class="hub-card-desc">Placement chart completo com specs técnicas, copy slots e diretrizes de produção para agência.</div>
+      <div class="hub-card-cta">Acessar →</div>
+    </div>
+    <div class="hub-card" style="--card-color:#22c55e" onclick="show('checklist')">
+      <div class="hub-card-num">04</div>
+      <div class="hub-card-title">Kickoff Pack</div>
+      <div class="hub-card-desc">Pré-launch checklist, modelo de atribuição, metas do mês 1 e UTM framework padronizado.</div>
+      <div class="hub-card-cta">Acessar →</div>
+    </div>
+  </div>
+
+  <!-- Budget bars -->
+  <div class="budget-summary">
+    <div class="budget-summary-title">Distribuição de Budget Net — R$ 58.500</div>
+    <div class="budget-bars">
+      <div class="budget-row">
+        <div class="budget-row-label"><span class="ch-dot" style="--dot-color:#1877F2"></span>Meta Ads</div>
+        <div class="budget-bar-wrap"><div class="budget-bar" style="--bar-color:#1877F2;width:33.3%"></div></div>
+        <div class="budget-row-val">R$ 19.500</div>
+        <div class="budget-row-pct">33%</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-row-label"><span class="ch-dot" style="--dot-color:#e8e8ec"></span>TikTok Ads</div>
+        <div class="budget-bar-wrap"><div class="budget-bar" style="--bar-color:#e8e8ec;width:21.4%"></div></div>
+        <div class="budget-row-val">R$ 12.500</div>
+        <div class="budget-row-pct">21%</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-row-label"><span class="ch-dot" style="--dot-color:#4285F4"></span>Google PMax</div>
+        <div class="budget-bar-wrap"><div class="budget-bar" style="--bar-color:#4285F4;width:20%"></div></div>
+        <div class="budget-row-val">R$ 11.700</div>
+        <div class="budget-row-pct">20%</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-row-label"><span class="ch-dot" style="--dot-color:#34A853"></span>Google Search</div>
+        <div class="budget-bar-wrap"><div class="budget-bar" style="--bar-color:#34A853;width:15%"></div></div>
+        <div class="budget-row-val">R$ 8.800</div>
+        <div class="budget-row-pct">15%</div>
+      </div>
+      <div class="budget-row">
+        <div class="budget-row-label"><span class="ch-dot" style="--dot-color:#8b5cf6"></span>Programática</div>
+        <div class="budget-bar-wrap"><div class="budget-bar" style="--bar-color:#8b5cf6;width:10.3%"></div></div>
+        <div class="budget-row-val">R$ 6.000</div>
+        <div class="budget-row-pct">10%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PLANO DE MÍDIA ════ -->
+<section id="plano" class="section">
+  <div class="page-header">
+    <div class="page-eyebrow">Plano de Mídia · Resumo Executivo</div>
+    <div class="page-title">Estratégia Full Funnel<br>Demand-Gen Weighted</div>
+    <div class="page-desc">Homenz opera em categoria de baixa demanda ativa — o plano é desenhado para criar demanda (70%) antes de capturá-la (30%). Demand Gen heavy, com conversão suportada por captura cirúrgica via Search.</div>
+  </div>
+
+  <!-- Alocação -->
+  <div class="data-card">
+    <div class="data-card-header">
+      <div>
+        <div class="data-card-title">Alocação de Budget por Canal</div>
+        <div class="data-card-sub">Budget Bruto R$ 65.000 · Net R$ 58.500 (comissão –10% = R$ 6.500)</div>
+      </div>
+    </div>
+    <div class="table-scroll">
+    <table class="dt">
+      <thead><tr>
+        <th>Canal</th><th>Papel no Funil</th><th>Budget Net</th><th>% Total</th><th>Budget/Dia</th><th>KPI Principal</th><th>Meta</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><span style="color:#1877F2;font-weight:700">● Meta Ads</span></td><td>Demand Gen + Conversão</td><td class="td-dim">R$ 19.500</td><td class="td-mono">33%</td><td class="td-mono">R$ 650</td><td>CPR / CPM</td><td class="td-small">R$ 35–55 (conv.)</td></tr>
+        <tr><td><span style="color:#9ca3af;font-weight:700">● TikTok Ads</span></td><td>Demand Creation + Awareness</td><td class="td-dim">R$ 12.500</td><td class="td-mono">21%</td><td class="td-mono">R$ 417</td><td>CPV / CPM</td><td class="td-small">CPV &lt; R$ 0,12</td></tr>
+        <tr><td><span style="color:#4285F4;font-weight:700">● Google PMax</span></td><td>Full Funnel Automatizado</td><td class="td-dim">R$ 11.700</td><td class="td-mono">20%</td><td class="td-mono">R$ 390</td><td>ROAS / tCPA</td><td class="td-small">ROAS &gt; 3x</td></tr>
+        <tr><td><span style="color:#34A853;font-weight:700">● Google Search</span></td><td>Captura de Intenção Ativa</td><td class="td-dim">R$ 8.800</td><td class="td-mono">15%</td><td class="td-mono">R$ 293</td><td>CPC / CVR</td><td class="td-small">CPC R$ 2–6</td></tr>
+        <tr><td><span style="color:#8b5cf6;font-weight:700">● Programática</span></td><td>Frequência + Retargeting</td><td class="td-dim">R$ 6.000</td><td class="td-mono">10%</td><td class="td-mono">R$ 200</td><td>Viewability / CTR</td><td class="td-small">&gt; 70% viewability</td></tr>
+        <tr style="background:var(--bg3)"><td colspan="2" style="font-weight:700;color:var(--white)">TOTAL NET</td><td class="td-dim" style="font-size:14px;font-weight:700">R$ 58.500</td><td class="td-mono" style="font-weight:700;color:var(--white)">100%</td><td colspan="3"></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- Lógica de alocação -->
+  <div class="data-card" style="margin-bottom:24px">
+    <div class="data-card-header">
+      <div class="data-card-title">Lógica Estratégica de Alocação</div>
+    </div>
+    <div style="padding:20px 24px;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="background:var(--bg3);border-radius:2px;padding:16px">
+        <div style="font-size:11px;color:var(--text3);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Demand Creation · 70%</div>
+        <div style="font-size:12.5px;color:var(--text);line-height:1.6">Meta Ads + TikTok + PMax são os motores de criação de demanda. O homem brasileiro não busca espontaneamente produtos de estética — precisa ser ativado visualmente antes.</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:2px;padding:16px">
+        <div style="font-size:11px;color:var(--text3);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px">Demand Capture · 30%</div>
+        <div style="font-size:12.5px;color:var(--text);line-height:1.6">Google Search captura intenção existente com alto CPQ mas volume limitado no início. Programática amplifica frequência e retargeting qualificado.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ FASEAMENTO ════ -->
+<section id="faseamento" class="section">
+  <div class="page-header">
+    <div class="page-eyebrow">Plano de Mídia · Faseamento</div>
+    <div class="page-title">Ciclo de Ativação<br>30 Dias</div>
+    <div class="page-desc">Estrutura de lançamento em 4 fases para garantir aprendizado antes de otimização e escala.</div>
+  </div>
+
+  <div class="timeline">
+    <div class="phase-block">
+      <div class="phase-num">Fase 01</div>
+      <div class="phase-days">Dias 1–7</div>
+      <div class="phase-name">Setup & Learning</div>
+      <div class="phase-desc">Subir campanhas, pixel, audiences. Não otimizar ainda. Monitorar entrega e pacing.</div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-num">Fase 02</div>
+      <div class="phase-days">Dias 8–14</div>
+      <div class="phase-name">Observação</div>
+      <div class="phase-desc">Primeiros dados significativos. Identificar ad sets líderes. Pausar outliers negativos.</div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-num">Fase 03</div>
+      <div class="phase-days">Dias 15–21</div>
+      <div class="phase-name">Otimização</div>
+      <div class="phase-desc">Cortar underperformers. Escalar o que funciona. Testar novos criativos.</div>
+    </div>
+    <div class="phase-block">
+      <div class="phase-num">Fase 04</div>
+      <div class="phase-days">Dias 22–30</div>
+      <div class="phase-name">Scale</div>
+      <div class="phase-desc">Aumentar budget nos canais com melhor CPA/ROAS. Documentar learnings para ciclo 2.</div>
+    </div>
+  </div>
+
+  <div class="data-card">
+    <div class="data-card-header">
+      <div class="data-card-title">Riscos Globais & Alertas Estruturais</div>
+    </div>
+    <div class="risk-grid">
+      <div class="risk-item" style="--risk-color:#ef4444">
+        <div><div class="risk-label">PMax canibalizar Search branded</div><div class="risk-mit">Excluir brand terms no PMax — configurar brand exclusion antes do go-live.</div></div>
+        <span class="badge badge-red">Alta</span>
+      </div>
+      <div class="risk-item" style="--risk-color:#ef4444">
+        <div><div class="risk-label">Pixel sem dados suficientes (&lt; 50 conv/sem)</div><div class="risk-mit">Usar evento mais amplo (ViewContent) no início antes de otimizar para Purchase.</div></div>
+        <span class="badge badge-red">Alta</span>
+      </div>
+      <div class="risk-item" style="--risk-color:#f59e0b">
+        <div><div class="risk-label">Fadiga criativa em Meta e TikTok</div><div class="risk-mit">Ciclo de renovação quinzenal obrigatório — mín. 4 vídeos por fase de ativação.</div></div>
+        <span class="badge badge-amber">Média</span>
+      </div>
+      <div class="risk-item" style="--risk-color:#f59e0b">
+        <div><div class="risk-label">Fragmentação de budget (learning phase)</div><div class="risk-mit">Consolidar ad sets — evitar fragmentação abaixo de R$ 50/dia por ad set.</div></div>
+        <span class="badge badge-amber">Média</span>
+      </div>
+      <div class="risk-item" style="--risk-color:#22c55e">
+        <div><div class="risk-label">Programática sem 1st party data</div><div class="risk-mit">Iniciar com pixel retargeting antes de escalar prospecting lookalike.</div></div>
+        <span class="badge badge-green">Baixa</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ META ADS ════ -->
+<section id="meta" class="section">
+  <div class="page-header">
+    <div class="page-eyebrow">Plano Tático · Canal</div>
+    <div class="page-title">Meta Ads</div>
+    <div class="page-desc">Principal motor de demand gen e conversão. Onde a jornada do cliente masculino começa visualmente. Facebook + Instagram.</div>
+  </div>
+
+  <div class="channel-hero" data-label="META" style="--ch-color:#1877F2">
+    <div class="channel-color-bar"></div>
+    <div class="channel-hero-content">
+      <div class="channel-hero-title">🔵 Meta Ads — Facebook + Instagram</div>
+      <div style="font-size:13px;color:var(--text2)">Demand Gen + Conversão · TOF / MOF / BOF</div>
+      <div class="channel-hero-meta">
+        <div class="channel-stat"><div class="channel-stat-val">R$ 19.500</div><div class="channel-stat-label">Budget Net/mês</div></div>
+        <div class="channel-stat"><div class="channel-stat-val">R$ 650</div><div class="channel-stat-label">Budget/dia</div></div>
+        <div class="channel-stat"><div class="channel-stat-val">33%</div><div class="channel-stat-label">% do Total</div></div>
+        <div class="channel-stat"><div class="channel-stat-val">5</div><div class="channel-stat-label">Campanhas</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="data-card">
+    <div class="data-card-header"><div class="data-card-title">Estrutura de Campanhas</div></div>
+    <div class="table-scroll">
+    <table class="dt">
+      <thead><tr><th>Campanha</th><th>Objetivo</th><th>Budget/Dia</th><th>Bid Strategy</th><th>Audiência</th><th>Formato</th></tr></thead>
+      <tbody>
+        <tr><td class="td-label">DG-01 · Awareness Digital-Core</td><td>Reach / ThruPlay</td><td class="td-dim">R$ 130</td><td class="td-small">CPM Otimizado · freq. cap 3x/sem</td><td class="td-small">Broad 25–40M + LAL 1–3%</td><td class="td-small">Reels 9:16 (15–30s)</td></tr>
+        <tr><td class="td-label">DG-02 · Consideração Produtos</td><td>Traffic / Video Views</td><td class="td-dim">R$ 120</td><td class="td-small">Cost Cap moderado</td><td class="td-small">Interest: skincare M, barbearia, lifestyle</td><td class="td-small">Carrossel benefit-led</td></tr>
+        <tr><td class="td-label">CV-01 · Conversão Cold</td><td>Purchase / Lead</td><td class="td-dim">R$ 200</td><td class="td-small">Lowest Cost + Bid Cap no breakeven</td><td class="td-small">LAL 1–5% + Broad com sinais</td><td class="td-small">Reels + Single Image</td></tr>
+        <tr><td class="td-label">CV-02 · Retargeting Quente</td><td>Purchase</td><td class="td-dim">R$ 100</td><td class="td-small">Cost Cap agressivo</td><td class="td-small">Visitantes 7–30d + Engajamento 30d</td><td class="td-small">Stories com CTA direto</td></tr>
+        <tr><td class="td-label">ASC+ · Scale Advantage+</td><td>Sales (Catálogo)</td><td class="td-dim">R$ 100</td><td class="td-small">Algoritmo livre — sem restrição</td><td class="td-small">Catálogo Digital-Core completo</td><td class="td-small">Dynamic Product Ads</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="data-card">
+    <div class="data-card-header"><div class="data-card-title">KPIs & Metas</div></div>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-name">CPR (Conversão)</div><div class="kpi-val">R$ 35–55</div><div class="kpi-action">Ajustar bid cap · revisar criativo</div></div>
+      <div class="kpi-card"><div class="kpi-name">CTR Link</div><div class="kpi-val">&gt; 1,5%</div><div class="kpi-action">Testar novos hooks no criativo</div></div>
+      <div class="kpi-card"><div class="kpi-name">Frequência DG</div><div class="kpi-val">2–4×/sem</div><div class="kpi-action">Ampliar audiência ou novos criativos</div></div>
+      <div class="kpi-card"><div class="kpi-name">ROAS (CV-01 + ASC+)</div><div class="kpi-val">&gt; 3,0×</div><div class="kpi-action">Revisar preço/oferta na LP</div></div>
+      <div class="kpi-card"><div class="kpi-name">CPM</div><div class="kpi-val">&lt; R$ 35</div><div class="kpi-action">Ajustar audience size ou placement</div></div>
+      <div class="kpi-card"><div class="kpi-name">Thumb-Stop Rate</div><div class="kpi-val">&gt; 25%</div><div class="kpi-action">Revisar 3 primeiros segundos do vídeo</div></div>
+    </div>
+  </div>
+
+  <div class="data-card">
+    <div class="data-card-header"><div class="data-card-title">Riscos Estruturais</div></div>
+    <div class="risk-grid">
+      <div class="risk-item" style="--risk-color:#ef4444"><div><div class="risk-label">Fadiga criativa em &lt; 14 dias</div><div class="risk-mit">Ciclo de renovação quinzenal obrigatório — mín. 4 vídeos por fase.</div></div><span class="badge badge-red">Alta</span></div>
+      <div class="risk-item" style="--risk-color:#ef4444"><div><div class="risk-label">Pixel sem dados (&lt; 50 conv/sem)</div><div class="risk-mit">Usar ViewContent no início antes de otimizar para Purchase.</div></div><span class="badge badge-red">Alta</span></div>
+      <div class="risk-item" style="--risk-color:#f59e0b"><div><div class="risk-label">Audiência masculina menor engajamento</div><div class="risk-mit">Priorizar IG Reels como placement; testar Threads se disponível.</div></div><span class="badge badge-amber">Média</span></div>
+      <div class="risk-item" style="--risk-color:#f59e0b"><div><div class="risk-label">ASC+ canibalizar campanhas manuais</div><div class="risk-mit">Monitorar atribuição — separar janelas de conversão.</div></div><span class="badge badge-amber">Média</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ TIKTOK ════ -->
+<section id="tiktok" class="section">
+  <div class="page-header">
+    <div class="page-eyebrow">Plano Tático · Canal</div>
+    <div class="page-title">TikTok Ads</div>
+    <div class="page-desc">Criação de demanda em audiência jovem-adulta (22–35M). Canal ideal para normalizar cuidados masculinos com narrativa nativa e UGC.</div>
+  </div>
+
+  <div class="channel-hero" data-label="TIKTOK" style="--ch-color:#e8e8ec">
+    <div class="channel-color-bar"></div>
+    <div class="channel-hero-content">
+      <div class="channel-hero-title">🎵 TikTok Ads</div>
+      <div style="font-size:13px;color:var(--text2)">Demand Creation + Awareness · TOF / MOF</div>
+      <div class="channel-hero-meta">
+        <div class="channel-stat"><div class="channel-stat-val">R$ 12.500</div><div class="channel-stat-label">Budget Net/mês</div></div>
+        <div class="channel-stat"><div class="channel-stat-val">R$ 417</div><div class="channel-stat-label">Budget/dia</div></div>
+        <div class="channel-stat"><div class="channel-stat-val">21%</div><div class="channel-stat-label">% do Total</div></div>
+        <div class="channel-stat"><div class="channel-stat-val">3</div><div class="channel-stat-label">Campanhas</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="data-card">
+    <div class="data-card-header"><div class="data-card-title">Estrutura de Campanhas</div></div>
+    <div class="table-scroll">
+    <table class="dt">
+      <thead><tr><th>Campanha</th><th>Formato</th><th>Budget/Dia</th><th>Bid Strategy</th><th>Audiência</th></tr></thead>
+      <tbody>
+        <tr><td class="td-label">TOF-01 · Brand Awareness</td><td>TopView / In-Feed Video</td><td class="td-dim">R$ 180</td><td class="td-small">CPM / Reach otimizado</td><td class="td-small">Broad 18–35M + LAL base engajamento</td></tr>
+        <tr><td class="td-label">TOF-02 · Spark Ads (UGC)</td><td>Spark — amplif. orgânico</td><td class="td-dim">R$ 120</td><td class="td-small">CPV otimizado</td><td class="td-small">UGC amplificado — conteúdo nativo da marca</td></tr>
+        <tr><td class="td-label">MOF-01 · Product Interest</td><td>In-Feed com CTA</td><td class="td-dim">R$ 120</td><td class="td-small">oCPM Conversão / CPC</td><td class="td-small">Retargeting engajamento 30d + Custom Audiences</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="data-card" style="margin-bottom:24px">
+    <div class="data-card-header"><div class="data-card-title">Alerta Criativo — TikTok</div></div>
+    <div style="padding:20px 24px">
+      <div style="background:#f59e0b10;border:1px solid #f59e0b30;border-radius:2px;padding:16px;display:flex;gap:12px">
+        <span style="font-size:20px">⚠️</span>
+        <div>
+          <div style="font-weight:600;color:#fbbf24;margin-bottom:4px">TikTok exige velocidade criativa acima da média</div>
+          <div style="font-size:12.5px;color:var(--text2);line-height:1.7">Mínimo de 3–5 vídeos por ad set para evitar fadiga. Criativos UGC-style performam 2–3× melhor que produções polidas. Planejar ciclo de renovação criativa <strong>quinzenal</strong>. Ter ao menos 2–3 creators homologados antes do go-live.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="data-card">
+    <div class="data-card-header"><div class="data-card-title">KPIs & Metas</div></div>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-name">CPV</div><div class="kpi-val">&lt; R$ 0,12</div><div class="kpi-action">Revisar hook dos 3 primeiros segundos</div></div>
+      <div class="kpi-card"><div class="kpi-name">VTR (6s)</div><div class="kpi-val">&gt; 30%</div><div class="kpi-action">Recriar abertura mais impactante</div></div>
+      <div class="kpi-card"><div class="kpi-name">CPM</div><div class="kpi-val">&lt; R$ 25</div><div class="kpi-action">Ampliar audiência ou novo creative</div></div>
+      <div class="kpi-card"><div class="kpi-name">CTR Link</div><div class="kpi-val">&gt; 0,8%</div><div class="kpi-action">Testar diferentes CTAs e overlays</div></div>
+      <div class="kpi-card"><div class="kpi-name">Engajamento Spark</div><div class="kpi-val">ER &gt; 3%</div><div class="kpi-action">Selecionar novos orgânicos para amplificar</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ GOOGLE PMAX ════ -->
+<section id="pmax" class="section">
+  <div class="page-header">
+    <div class="page-eyebrow">Plano Tático · Canal</div>
+    <div class="page-title">Google PMax</div>
+    <div class="page-desc">Cobertura full funnel automatizada com sinais de audiência. Amplifica demanda capturada e prospecta via Display, YouTube, Gmail, Shopping e Discover.</div>
+  </div>
+
+  <div class="channel-hero" data-label="PMAX" style="--ch-color:#4285F4">
+    <div class="channel-color-bar"></div>
+    <div class="channel-hero-content">
+      <div class="channel-hero-title">🔷 Google Performance Max</div>
+      <div style="font-size:13px;color:var(--text2)">Full Funnel Automatizado · TOF–BOF</div>
+      <div class="channel-hero-meta">
+        <div class="channel-stat"><div class="channel-stat-val">R$ 11.700</div><div class="channel-stat-label">Budget Net/mês</div></div>
+        <div class="channel-stat"><div class="channel-stat-val">R$ 390</div><div class="channel-stat-label">Budget/dia</div></div>
+        <div class="channel-stat"><div class="channel-stat-val">20%</div><div class="channel-stat-label">% do Total</div></div>
+        <div class="channel-stat"><div class="channel-stat-val">2</div><div class="channel-stat-label">Asset Groups</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="data-card">
+    <div class="data-card-header"><div class="data-card-title">Asset Groups</div></div>
+    <div class="table-scroll">
+    <table class="dt">
+      <thead><tr><th>Asset Group</th><th>Foco</th><th>Budget/Dia</th><th>Bid Strategy</th><th>Audience Signals</th></tr></thead>
+      <tbody>
+        <tr><td class="td-label">PMax-01 · Core Products</td><td>Produtos hero linha Digital-Core</td><td class="td-dim">R$ 200</td><td class="td-small">Max Conv → tCPA (após 50 conv.)</td><td class="td-small">Compradores históricos + CRM + LAL 3–5%</td></tr>
+        <tr><td class="td-label">PMax-02 · Retargeting</td><td>Visitantes site + carrinhos aband.</td><td class="td-dim">R$ 190</td><td class="td-small">Max Conv. Valor / tROAS</td><td class="td-small">Visitantes site + carrinhos abandonados</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="data-card">
+    <div class="data-card-header"><div class="data-card-title">Configurações Críticas</div></div>
+    <div style="padding:20px 24px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--bg3);border-radius:1px;border-left:3px solid #ef4444">
+        <span style="color:#f87171;font-size:13px;margin-top:1px">✕</span>
+        <div style="font-size:12.5px;color:var(--text)"><strong style="color:var(--white)">Brand Exclusion obrigatório</strong> — excluir todos os branded terms no PMax para proteger Search S-01.</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--bg3);border-radius:1px;border-left:3px solid #ef4444">
+        <span style="color:#f87171;font-size:13px;margin-top:1px">✕</span>
+        <div style="font-size:12.5px;color:var(--text)"><strong style="color:var(--white)">URL Expansion desligado</strong> — controlar destino de landing page nas primeiras semanas.</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--bg3);border-radius:1px;border-left:3px solid #f59e0b">
+        <span style="color:#fbbf24;font-size:13px;margin-top:1px">△</span>
+        <div style="font-size:12.5px;color:var(--text)"><strong style="color:var(--white)">Não editar nos primeiros 14 dias</strong> — respeitar learning phase para dados significativos.</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 14px;background:var(--bg3);border-radius:1px;border-left:3px solid #22c55e">
+        <span style="color:#4ade80;font-size:13px;margin-top:1px">✓</span>
+        <div style="font-size:12.5px;color:var(--text)"><strong style="color:var(--white)">Search Terms Report semanal</strong> — monitorar e alimentar negative list compartilhada com Search.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="data-card">
+    <div class="data-card-header"><div class="data-card-title">KPIs & Metas</div></div>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-name">ROAS</div><div class="kpi-val">&gt; 3,0×</div><div class="kpi-action">Revisar tROAS target; checar asset group</div></div>
+      <div class="kpi-card"><div class="kpi-name">tCPA</div><div class="kpi-val">Alin. ticket</div><div class="kpi-action">Ajustar target; checar audience signals</div></div>
+      <div class="kpi-card"><div class="kpi-name">Impression Share</div><div class="kpi-val">&gt; 40%</div><div class="kpi-action">Aumentar budget ou revisar bid</div></div>
+      <div class="kpi-card"><div class="kpi-name">Asset Score</div><div class="kpi-val">Best/Good</div><div class="kpi-action">Substituir assets com Low performance</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ SEARCH ════ -->
+<section id="search" class="section">
+  <div class="page-header">
+    <div class="page-eyebrow">Plano Tático · Canal</div>
+    <div class="page-title">Google Search</div>
+    <div class="page-desc">Captura cirúrgica de intenção ativa. Menor volume, maior qualidade de lead/compra. Estrutura SKAG modificada com máx. 3–5 keywords por ad group.</div>
+  </div>
+
+  <div class="channel-hero" data-label="SEARCH" style="--ch-color:#34A853">
+    <div class="channel-color-bar"></div>
+    <div class="channel-hero-content">
+      <div class="channel-hero-title">🔴 Google Search</div>
+      <div style="font-size:13px;color:var(--text2)">Demand Capture · BOF</div>
+      <div class="channel-hero-meta">
+        <div class="channel-stat"><div class="channel-stat-val">R$ 8.800</div><div class="channel-stat-label">Budget Net/mês</div></div>
+        <div class="channel-stat"><div class="channel-stat-val">R$ 293</div><div class="channel-stat-label">Budget/dia</div></div>
+        <div class="channel-stat"><div class="channel-stat-val">15%</div><div class="channel-stat-label">% do Total</div></div>
+        <div class="channel-stat"><div class="channel-stat-val">4</div><div class="channel-stat-label">Campanhas</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="data-card">
+    <div class="data-card-header"><div class="data-card-title">Estrutura de Campanhas</div></div>
+    <div class="table-scroll">
+    <table class="dt">
+      <thead><tr><th>Campanha</th><th>Tipo de KW</th><th>Budget/Dia</th><th>Bid Strategy</th><th>Match Type</th></tr></thead>
+      <tbody>
+        <tr><td class="td-label">S-01 · Branded</td><td>Brand + variações Homenz</td><td class="td-dim">R$ 50</td><td class="td-small">Target IS 100%</td><td class="td-small">Exact + Phrase</td></tr>
+        <tr><td class="td-label">S-02 · Categoria</td><td>skincare masculino, rotina pele homem</td><td class="td-dim">R$ 120</td><td class="td-small">Max Conv → tCPA</td><td class="td-small">Phrase + Exact</td></tr>
+        <tr><td class="td-label">S-03 · Produto</td><td>Termos específicos Digital-Core</td><td class="td-dim">R$ 100</td><td class="td-small">tCPA agressivo</td><td class="td-small">Exact preferencial</td></tr>
+        <tr><td class="td-label">S-04 · Concorrência</td><td>Marcas concorrentes (conquista)</td><td class="td-dim">R$ 30</td><td class="td-small">CPC Manual conservador</td><td class="td-small">Exact + Phrase</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="data-card">
+    <div class="data-card-header"><div class="data-card-title">Extensões Obrigatórias</div></div>
+    <div class="table-scroll">
+    <table class="dt">
+      <thead><tr><th>Extensão</th><th>Limite</th><th>Exemplo Homenz</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="td-label">Sitelink</td><td class="td-mono">25 car. título · 35 car. desc.</td><td class="td-small">Kit Facial · Hidratante · Protetor Solar</td><td><span class="status-obrig">Obrigatório</span></td></tr>
+        <tr><td class="td-label">Chamada (Callout)</td><td class="td-mono">25 car.</td><td class="td-small">Frete Grátis · Troca Fácil · Entrega 24h</td><td><span class="status-obrig">Obrigatório</span></td></tr>
+        <tr><td class="td-label">Snippet Estruturado</td><td class="td-mono">25 car. / valor</td><td class="td-small">Tipos: Kit Facial, Hidratante, Protetor Solar</td><td><span class="status-recom">Recomendado</span></td></tr>
+        <tr><td class="td-label">Imagem</td><td class="td-mono">1200×628px</td><td class="td-small">Hero shot produto Digital-Core</td><td><span class="status-recom">Recomendado</span></td></tr>
+        <tr><td class="td-label">Preço</td><td class="td-mono">25 car. + valor</td><td class="td-small">Faixas de preço da linha</td><td><span class="status-recom">Recomendado</span></td></tr>
+        <tr><td class="td-label">Promoção</td><td class="td-mono">20 car. desc.</td><td class="td-small">Ativar em períodos promocionais</td><td><span class="status-opt">Opcional</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PROGRAMÁTICA ════ -->
+<section id="prog" class="section">
+  <div class="page-header">
+    <div class="page-eyebrow">Plano Tático · Canal</div>
+    <div class="page-title">Mídia Programática</div>
+    <div class="page-desc">Frequência de marca, retargeting qualificado e prospecting contextual. Camada de suporte ao funil. Plataforma recomendada: DV360 ou The Trade Desk.</div>
+  </div>
+
+  <div class="channel-hero" data-label="PROG" style="--ch-color:#8b5cf6">
+    <div class="channel-color-bar"></div>
+    <div class="channel-hero-content">
+      <div class="channel-hero-title">🟣 Mídia Programática</div>
+      <div style="font-size:13px;color:var(--text2)">Frequência + Retargeting · MOF / BOF</div>
+      <div class="channel-hero-meta">
+        <div class="channel-stat"><div class="channel-stat-val">R$ 6.000</div><div class="channel-stat-label">Budget Net/mês</div></div>
+        <div class="channel-stat"><div class="channel-stat-val">R$ 200</div><div class="channel-stat-label">Budget/dia</div></div>
+        <div class="channel-stat"><div class="channel-stat-val">10%</div><div class="channel-stat-label">% do Total</div></div>
+        <div class="channel-stat"><div class="channel-stat-val">3</div><div class="channel-stat-label">Táticas</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="data-card">
+    <div class="data-card-header"><div class="data-card-title">Táticas de Ativação</div></div>
+    <div class="table-scroll">
+    <table class="dt">
+      <thead><tr><th>Tática</th><th>Formato</th><th>Budget</th><th>KPI</th></tr></thead>
+      <tbody>
+        <tr><td class="td-label">Retargeting Dinâmico</td><td>Display + Native</td><td class="td-dim">R$ 2.500/mês</td><td class="td-small">CTR · Visita · Add-to-cart</td></tr>
+        <tr><td class="td-label">Prospecting Contextual</td><td>Display Premium (grooming, saúde M)</td><td class="td-dim">R$ 2.000/mês</td><td class="td-small">CPM qualificado · Viewability &gt; 70%</td></tr>
+        <tr><td class="td-label">Video Pre-Roll</td><td>Pre-roll 15s unskippable</td><td class="td-dim">R$ 1.500/mês</td><td class="td-small">VCR &gt; 60%</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="data-card">
+    <div class="data-card-header"><div class="data-card-title">Brand Safety — Obrigatório</div></div>
+    <div style="padding:20px 24px;display:flex;flex-direction:column;gap:8px;font-size:12.5px;color:var(--text)">
+      <div style="display:flex;gap:8px"><span style="color:#4ade80">✓</span>Whitelist de domínios aprovados (grooming M, saúde, lifestyle masculino, moda)</div>
+      <div style="display:flex;gap:8px"><span style="color:#f87171">✕</span>Exclusão de categorias: política, violência, conteúdo adulto, fake news</div>
+      <div style="display:flex;gap:8px"><span style="color:#4ade80">✓</span>IAS ou DoubleVerify para verificação de tráfego (anti ad fraud)</div>
+      <div style="display:flex;gap:8px"><span style="color:#4ade80">✓</span>Frequency cap máx 5× / semana por usuário</div>
+      <div style="display:flex;gap:8px"><span style="color:#4ade80">✓</span>Priorizar PMPs (Private Marketplace) para qualidade de inventory</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ PLACEMENT CHART ════ -->
+<section id="placements" class="section">
+  <div class="page-header">
+    <div class="page-eyebrow">Desdobramento Criativo · Assets</div>
+    <div class="page-title">Placement Chart<br>Completo</div>
+    <div class="page-desc">Especificações técnicas de todos os formatos e placements por canal. Documento de briefing para agência de criação.</div>
+  </div>
+
+  <!-- RESUMO -->
+  <div class="data-card" style="margin-bottom:24px">
+    <div class="data-card-header"><div class="data-card-title">Resumo Geral de Assets</div></div>
+    <div class="table-scroll">
+    <table class="dt">
+      <thead><tr><th>Canal</th><th>Formatos</th><th>Alta Prior. / Obrigatório</th><th>Recomendado</th><th>Opcional</th></tr></thead>
+      <tbody>
+        <tr><td><span style="color:#1877F2;font-weight:700">● Meta Ads</span></td><td class="td-mono">9</td><td><span class="status-obrig">4</span></td><td><span class="status-recom">3</span></td><td><span class="status-opt">2</span></td></tr>
+        <tr><td><span style="color:#e8e8ec;font-weight:700">● TikTok Ads</span></td><td class="td-mono">6</td><td><span class="status-obrig">2</span></td><td><span class="status-recom">2</span></td><td><span class="status-opt">2</span></td></tr>
+        <tr><td><span style="color:#4285F4;font-weight:700">● Google PMax</span></td><td class="td-mono">13</td><td><span class="status-obrig">4</span></td><td><span class="status-recom">7</span></td><td><span class="status-opt">2</span></td></tr>
+        <tr><td><span style="color:#34A853;font-weight:700">● Google Search</span></td><td class="td-mono">7</td><td><span class="status-obrig">3</span></td><td><span class="status-recom">3</span></td><td><span class="status-opt">1</span></td></tr>
+        <tr><td><span style="color:#8b5cf6;font-weight:700">● Programática</span></td><td class="td-mono">15</td><td><span class="status-obrig">4</span></td><td><span class="status-recom">7</span></td><td><span class="status-opt">4</span></td></tr>
+        <tr style="background:var(--bg3)"><td style="font-weight:700;color:var(--white)">TOTAL</td><td class="td-dim" style="font-size:14px;font-weight:700">50</td><td style="font-weight:700;color:#4ade80">18</td><td style="font-weight:700;color:#60a5fa">22</td><td style="font-weight:700;color:var(--text3)">11</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- Meta placements -->
+  <div class="data-card" style="margin-bottom:24px">
+    <div class="data-card-header" style="border-left:3px solid #1877F2;padding-left:20px">
+      <div><div class="data-card-title" style="color:#60a5fa">🔵 Meta Ads — Placements</div></div>
+    </div>
+    <div class="placement-grid">
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Reels Vertical</div><span class="status-alta">Alta Prior.</span></div><div class="placement-card-dims">1080 × 1920 px · 9:16 · 30MB · 15–30s</div><div class="placement-card-meta"><span class="placement-meta-pill">Vídeo</span><span class="placement-meta-pill">TOF/MOF</span><span class="placement-meta-pill">IG Reels</span></div><div class="placement-card-note">Deixar 250px no topo e base livres. Formato prioritário — maior alcance orgânico+pago.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Stories Vertical</div><span class="status-obrig">Obrigatório</span></div><div class="placement-card-dims">1080 × 1920 px · 9:16 · 30MB · até 15s</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem/Vídeo</span><span class="placement-meta-pill">TOF/BOF</span></div><div class="placement-card-note">150px topo (perfil) e 250px base (CTA) livres. Alta intenção de deslize para cima.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Feed Single Image/Video</div><span class="status-obrig">Obrigatório</span></div><div class="placement-card-dims">1080 × 1080 px · 1:1 · 30MB</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem/Vídeo</span><span class="placement-meta-pill">MOF/BOF</span></div><div class="placement-card-note">Texto máx 20% da área. Formato universal — base de toda campanha Meta.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Facebook Feed</div><span class="status-obrig">Obrigatório</span></div><div class="placement-card-dims">1200 × 628 px · 1,91:1 · 30MB</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem/Vídeo</span><span class="placement-meta-pill">MOF/BOF</span></div><div class="placement-card-note">Alcance desktop relevante — não ignorar este placement.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Carrossel</div><span class="status-recom">Recomendado</span></div><div class="placement-card-dims">1080 × 1080 px/card · 1:1 · 2–10 cards</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem</span><span class="placement-meta-pill">MOF</span></div><div class="placement-card-note">Ideal para mostrar linha de produtos Digital-Core por benefício/produto.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Collection Ad</div><span class="status-recom">Recomendado</span></div><div class="placement-card-dims">1200×628 (cover) + catálogo</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem+Catálogo</span><span class="placement-meta-pill">BOF</span></div><div class="placement-card-note">Requer catálogo de produtos configurado no Business Manager.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Reel Quadrado</div><span class="status-opt">Opcional</span></div><div class="placement-card-dims">1080 × 1080 px · 1:1 · 30MB · 15–30s</div><div class="placement-card-meta"><span class="placement-meta-pill">Vídeo</span><span class="placement-meta-pill">TOF/MOF</span></div><div class="placement-card-note">Alternativa ao 9:16 para feed — menor prioridade.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Audience Network Banner</div><span class="status-opt">Opcional</span></div><div class="placement-card-dims">320 × 50 px · 1MB</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem</span><span class="placement-meta-pill">TOF</span></div><div class="placement-card-note">Extensão de alcance — baixa qualidade de atenção. Monitorar viewability.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Audience Network Interstitial</div><span class="status-opt">Opcional</span></div><div class="placement-card-dims">320 × 480 px · 2:3 · 1MB</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem</span><span class="placement-meta-pill">TOF</span></div><div class="placement-card-note">Tela cheia — usar com brand safety ativado.</div></div>
+    </div>
+  </div>
+
+  <!-- TikTok placements -->
+  <div class="data-card" style="margin-bottom:24px">
+    <div class="data-card-header" style="border-left:3px solid #e8e8ec;padding-left:20px">
+      <div><div class="data-card-title" style="color:#e8e8ec">🎵 TikTok Ads — Placements</div></div>
+    </div>
+    <div class="placement-grid">
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">In-Feed Video</div><span class="status-alta">Alta Prior.</span></div><div class="placement-card-dims">1080 × 1920 px · 9:16 · 500MB · 15–30s</div><div class="placement-card-meta"><span class="placement-meta-pill">Vídeo</span><span class="placement-meta-pill">TOF/MOF</span></div><div class="placement-card-note">130px base e 100px topo livres (UI TikTok). Deve parecer orgânico — UGC-style performa 3× mais.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Spark Ad</div><span class="status-alta">Alta Prior.</span></div><div class="placement-card-dims">1080 × 1920 px · 9:16 · variável</div><div class="placement-card-meta"><span class="placement-meta-pill">Vídeo orgânico</span><span class="placement-meta-pill">TOF</span></div><div class="placement-card-note">Requer autorização do criador. Priorizar UGC de parceiros homologados.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">TikTok Search Ads</div><span class="status-recom">Recomendado</span></div><div class="placement-card-dims">1080 × 1920 px · 9:16 · 500MB · 9–15s</div><div class="placement-card-meta"><span class="placement-meta-pill">Vídeo</span><span class="placement-meta-pill">MOF/BOF</span></div><div class="placement-card-note">Captura intenção de busca — crescente no BR. Verificar acesso na conta.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">TopView</div><span class="status-opt">Opcional</span></div><div class="placement-card-dims">1080 × 1920 px · 9:16 · 500MB · 5–60s</div><div class="placement-card-meta"><span class="placement-meta-pill">Vídeo</span><span class="placement-meta-pill">TOF</span></div><div class="placement-card-note">Alto custo — reservar para lançamento de campanha ou datas sazonais.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Brand Takeover</div><span class="status-opt">Opcional</span></div><div class="placement-card-dims">1080 × 1920 px · 9:16 · 3s</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem</span><span class="placement-meta-pill">TOF</span></div><div class="placement-card-note">Custo muito elevado — avaliar ROI vs. outros formatos de awareness.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Carousel (beta)</div><span class="status-opt">Opcional</span></div><div class="placement-card-dims">720 × 1280 px/card · 2–10 cards</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem</span><span class="placement-meta-pill">MOF</span></div><div class="placement-card-note">Disponibilidade variável por conta — verificar acesso antes de produzir.</div></div>
+    </div>
+  </div>
+
+  <!-- Google PMax placements -->
+  <div class="data-card" style="margin-bottom:24px">
+    <div class="data-card-header" style="border-left:3px solid #4285F4;padding-left:20px">
+      <div><div class="data-card-title" style="color:#60a5fa">🔷 Google PMax — Display, YouTube & Assets</div></div>
+    </div>
+    <div class="placement-grid">
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Responsive Display Ad (assets)</div><span class="status-obrig">Obrigatório</span></div><div class="placement-card-dims">Múltiplos — Google monta automaticamente</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem+Texto</span><span class="placement-meta-pill">TOF–BOF</span></div><div class="placement-card-note">Fornecer 5 headlines (30c) · 5 descrições (90c) · 1 long headline (90c) · logo · imagem produto.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Retângulo Médio</div><span class="status-obrig">Obrigatório</span></div><div class="placement-card-dims">300 × 250 px · 150KB · HTML5/GIF 30s</div><div class="placement-card-meta"><span class="placement-meta-pill">Banner</span><span class="placement-meta-pill">MOF/BOF</span></div><div class="placement-card-note">Formato mais entregue na Display Network — alta prioridade de produção.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Leaderboard</div><span class="status-obrig">Obrigatório</span></div><div class="placement-card-dims">728 × 90 px · 150KB</div><div class="placement-card-meta"><span class="placement-meta-pill">Banner</span><span class="placement-meta-pill">TOF/MOF</span></div><div class="placement-card-note">Desktop — alto volume de impressão. Hierarquia da esquerda para direita.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Mobile Banner</div><span class="status-obrig">Obrigatório</span></div><div class="placement-card-dims">320 × 50 px · 150KB</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem</span><span class="placement-meta-pill">TOF</span></div><div class="placement-card-note">Maior volume mobile — texto mínimo, logotipo legível.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Half Page</div><span class="status-recom">Recomendado</span></div><div class="placement-card-dims">300 × 600 px · 150KB</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem</span><span class="placement-meta-pill">MOF</span></div><div class="placement-card-note">Premium — muito espaço para layout visual rico. Alta atenção.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Large Rectangle</div><span class="status-recom">Recomendado</span></div><div class="placement-card-dims">336 × 280 px · 150KB</div><div class="placement-card-meta"><span class="placement-meta-pill">Banner</span><span class="placement-meta-pill">MOF/BOF</span></div><div class="placement-card-note">Alta CTR histórica — priorizar na lista de produção.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Skyscraper</div><span class="status-recom">Recomendado</span></div><div class="placement-card-dims">160 × 600 px · 150KB</div><div class="placement-card-meta"><span class="placement-meta-pill">Banner</span><span class="placement-meta-pill">MOF</span></div><div class="placement-card-note">Sidebar desktop — visibilidade persistente. Hierarquia vertical.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Mobile Interstitial</div><span class="status-recom">Recomendado</span></div><div class="placement-card-dims">320 × 480 px · 150KB</div><div class="placement-card-meta"><span class="placement-meta-pill">Banner</span><span class="placement-meta-pill">MOF/BOF</span></div><div class="placement-card-note">Alta atenção mobile — tela cheia.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">YouTube Skippable</div><span class="status-recom">Recomendado</span></div><div class="placement-card-dims">1920 × 1080 px · 16:9 · 15–30s ideal</div><div class="placement-card-meta"><span class="placement-meta-pill">Vídeo</span><span class="placement-meta-pill">TOF/MOF</span></div><div class="placement-card-note">Hook nos primeiros 5s é CRÍTICO — audiência pode pular após este ponto.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">YouTube Bumper</div><span class="status-recom">Recomendado</span></div><div class="placement-card-dims">1920 × 1080 px · 16:9 · 6s fixo</div><div class="placement-card-meta"><span class="placement-meta-pill">Vídeo</span><span class="placement-meta-pill">TOF</span></div><div class="placement-card-note">Ideal para frequência de marca — custo baixo, mensagem única e impactante.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Gmail Ad</div><span class="status-recom">Recomendado</span></div><div class="placement-card-dims">600px largura + catálogo produto</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem</span><span class="placement-meta-pill">MOF</span></div><div class="placement-card-note">Captura audiência de alto intent — caixa de entrada Gmail.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Discover Card</div><span class="status-recom">Recomendado</span></div><div class="placement-card-dims">1200×628 ou 1:1 · 5MB</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem</span><span class="placement-meta-pill">TOF/MOF</span></div><div class="placement-card-note">Feed Google Discover — audiência de interesse masculino.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">YouTube Non-Skippable</div><span class="status-opt">Opcional</span></div><div class="placement-card-dims">1920 × 1080 px · 15s ou 20s</div><div class="placement-card-meta"><span class="placement-meta-pill">Vídeo</span><span class="placement-meta-pill">TOF</span></div><div class="placement-card-note">Custo mais alto — usar para brand statement da linha Digital-Core.</div></div>
+    </div>
+  </div>
+
+  <!-- Programática placements -->
+  <div class="data-card">
+    <div class="data-card-header" style="border-left:3px solid #8b5cf6;padding-left:20px">
+      <div><div class="data-card-title" style="color:#a78bfa">🟣 Programática — Placements</div></div>
+    </div>
+    <div class="placement-grid">
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Medium Rectangle</div><span class="status-obrig">Obrigatório</span></div><div class="placement-card-dims">300 × 250 px · 150KB · HTML5</div><div class="placement-card-meta"><span class="placement-meta-pill">HTML5/Imagem</span><span class="placement-meta-pill">MOF/BOF</span></div><div class="placement-card-note">Formato universal — maior fill rate em qualquer DSP. Base de toda veiculação display.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Leaderboard</div><span class="status-obrig">Obrigatório</span></div><div class="placement-card-dims">728 × 90 px · 150KB</div><div class="placement-card-meta"><span class="placement-meta-pill">HTML5/Imagem</span><span class="placement-meta-pill">TOF/MOF</span></div><div class="placement-card-note">Desktop — alto inventário. Hierarquia da esquerda para direita.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Mobile Banner</div><span class="status-obrig">Obrigatório</span></div><div class="placement-card-dims">320 × 50 px · 150KB</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem</span><span class="placement-meta-pill">TOF</span></div><div class="placement-card-note">Maior volume mobile — texto mínimo.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Native In-Feed</div><span class="status-obrig">Obrigatório</span></div><div class="placement-card-dims">1200 × 628 px + texto editorial</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem+Texto</span><span class="placement-meta-pill">TOF/MOF</span></div><div class="placement-card-note">Deve parecer conteúdo editorial — não anúncio. Tom informativo sobre cuidados M.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Half Page</div><span class="status-recom">Recomendado</span></div><div class="placement-card-dims">300 × 600 px · 150KB</div><div class="placement-card-meta"><span class="placement-meta-pill">HTML5/Imagem</span><span class="placement-meta-pill">TOF/MOF</span></div><div class="placement-card-note">Premium — alto CPM mas alto impacto visual.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Large Rectangle</div><span class="status-recom">Recomendado</span></div><div class="placement-card-dims">336 × 280 px · 150KB</div><div class="placement-card-meta"><span class="placement-meta-pill">HTML5/Imagem</span><span class="placement-meta-pill">MOF/BOF</span></div><div class="placement-card-note">Alta CTR histórica.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Wide Skyscraper</div><span class="status-recom">Recomendado</span></div><div class="placement-card-dims">160 × 600 px · 150KB</div><div class="placement-card-meta"><span class="placement-meta-pill">HTML5/Imagem</span><span class="placement-meta-pill">MOF</span></div><div class="placement-card-note">Sidebar desktop — visibilidade persistente.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Mobile Interstitial</div><span class="status-recom">Recomendado</span></div><div class="placement-card-dims">320 × 480 px · 150KB</div><div class="placement-card-meta"><span class="placement-meta-pill">HTML5/Imagem</span><span class="placement-meta-pill">MOF/BOF</span></div><div class="placement-card-note">Alta atenção — tela cheia mobile.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">320 × 100 Mobile Large</div><span class="status-recom">Recomendado</span></div><div class="placement-card-dims">320 × 100 px · 150KB</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem</span><span class="placement-meta-pill">TOF/MOF</span></div><div class="placement-card-note">Melhor visibilidade que o 320×50 tradicional.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Video Pre-Roll</div><span class="status-recom">Recomendado</span></div><div class="placement-card-dims">1920 × 1080 px · 16:9 · 15s unskippable</div><div class="placement-card-meta"><span class="placement-meta-pill">Vídeo</span><span class="placement-meta-pill">TOF</span></div><div class="placement-card-note">Sites parceiros de vídeo — YouTube excluído. Mensagem nos primeiros 5s.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Billboard Desktop</div><span class="status-opt">Opcional</span></div><div class="placement-card-dims">970 × 250 px · 150KB</div><div class="placement-card-meta"><span class="placement-meta-pill">HTML5/Imagem</span><span class="placement-meta-pill">TOF</span></div><div class="placement-card-note">Sites premium desktop — alto tráfego.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Video Mid-Roll</div><span class="status-opt">Opcional</span></div><div class="placement-card-dims">1920 × 1080 px · 16:9 · 15–30s</div><div class="placement-card-meta"><span class="placement-meta-pill">Vídeo</span><span class="placement-meta-pill">TOF/MOF</span></div><div class="placement-card-note">Podcasts em vídeo, conteúdo long-form. Audiência interrompida — hook imediato.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Native Content Rec.</div><span class="status-opt">Opcional</span></div><div class="placement-card-dims">400 × 300 px + texto</div><div class="placement-card-meta"><span class="placement-meta-pill">Imagem+Texto</span><span class="placement-meta-pill">TOF</span></div><div class="placement-card-note">Taboola/Outbrain — conteúdo-gatilho editorial.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">CTV / OTT</div><span class="status-opt">Opcional</span></div><div class="placement-card-dims">1920 × 1080 px · 16:9 · 15–30s</div><div class="placement-card-meta"><span class="placement-meta-pill">Vídeo</span><span class="placement-meta-pill">TOF</span></div><div class="placement-card-note">Audiência premium — planejamento para fases futuras.</div></div>
+      <div class="placement-card"><div class="placement-card-top"><div class="placement-card-format">Expandable Rich Media</div><span class="status-opt">Opcional</span></div><div class="placement-card-dims">300×250 → 600×500 expandido</div><div class="placement-card-meta"><span class="placement-meta-pill">HTML5 Interativo</span><span class="placement-meta-pill">MOF</span></div><div class="placement-card-note">Alto engajamento — requer dev HTML5 especializado.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ COPY SLOTS ════ -->
+<section id="copyslots" class="section">
+  <div class="page-header">
+    <div class="page-eyebrow">Desdobramento Criativo · Copy</div>
+    <div class="page-title">Copy Slots<br>& Limites de Caracteres</div>
+    <div class="page-desc">Todos os slots de copy por canal e formato com limites de caracteres, exemplos com linguagem Homenz Digital-Core e notas de produção para redatores.</div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:28px">
+
+    <!-- META -->
+    <div>
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#60a5fa;margin-bottom:12px;display:flex;align-items:center;gap:8px"><span style="width:16px;height:1px;background:#1877F2;display:inline-block"></span>🔵 Meta Ads</div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">Texto Primário</span><span class="copy-slot-limit">125 caracteres</span></div><div class="copy-slot-body"><div class="copy-slot-example">"A sua rotina de pele começa aqui. Digital-Core foi feito para quem não abre mão de resultado."</div><div class="copy-slot-note">Primeiros 125 car. aparecem sem 'ver mais' — comunicar o essencial neste espaço.</div></div></div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">Título do Feed</span><span class="copy-slot-limit">40 caracteres</span></div><div class="copy-slot-body"><div class="copy-slot-example">"Pele limpa. Rotina simples."</div><div class="copy-slot-note">Aparece abaixo da imagem no feed — benefit direto, sem rodeios.</div></div></div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">Descrição do Link</span><span class="copy-slot-limit">30 caracteres</span></div><div class="copy-slot-body"><div class="copy-slot-example">"Frete grátis + entrega rápida"</div><div class="copy-slot-note">Aparece embaixo do título — usar para reforçar benefício funcional.</div></div></div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">Título por Card (Carrossel)</span><span class="copy-slot-limit">40 caracteres por card</span></div><div class="copy-slot-body"><div class="copy-slot-example">"Card 1: Limpeza · Card 2: Hidratação · Card 3: Proteção"</div><div class="copy-slot-note">Um título distinto por produto/benefício — narrativa sequencial.</div></div></div>
+    </div>
+
+    <!-- TIKTOK -->
+    <div>
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#e8e8ec;margin-bottom:12px;display:flex;align-items:center;gap:8px"><span style="width:16px;height:1px;background:#e8e8ec;display:inline-block"></span>🎵 TikTok Ads</div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">Texto do Anúncio</span><span class="copy-slot-limit">80 caracteres</span></div><div class="copy-slot-body"><div class="copy-slot-example">"Sua pele agradece. Conheça a linha Digital-Core da Homenz 👇"</div><div class="copy-slot-note">Aparece abaixo do vídeo — deve complementar, não repetir o hook visual.</div></div></div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">CTA Button</span><span class="copy-slot-limit">Predefinido pela plataforma</span></div><div class="copy-slot-body"><div class="copy-slot-example">Shop Now · Saiba Mais · Compre Agora · Peça o Seu</div><div class="copy-slot-note">Selecionar da lista da plataforma — testar variações por objetivo de campanha.</div></div></div>
+    </div>
+
+    <!-- GOOGLE PMAX -->
+    <div>
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#60a5fa;margin-bottom:12px;display:flex;align-items:center;gap:8px"><span style="width:16px;height:1px;background:#4285F4;display:inline-block"></span>🔷 Google PMax — Responsive Display</div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">Headlines (5 opções)</span><span class="copy-slot-limit">30 caracteres cada</span></div><div class="copy-slot-body"><div class="copy-slot-example">"Pele Masculina de Alto Nível" · "Rotina Digital-Core" · "Resultado em 30 Dias" · "Kit Homenz Completo" · "Cuidado Masculino Real"</div><div class="copy-slot-note">Google combina automaticamente — usar variações de benefício + produto + urgência.</div></div></div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">Long Headline (1 opção)</span><span class="copy-slot-limit">90 caracteres</span></div><div class="copy-slot-body"><div class="copy-slot-example">"Homenz Digital-Core: a rotina masculina que entrega resultado de verdade"</div><div class="copy-slot-note">Headline principal do display expandido — deve funcionar standalone.</div></div></div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">Descrições (5 opções)</span><span class="copy-slot-limit">90 caracteres cada</span></div><div class="copy-slot-body"><div class="copy-slot-example">"Kit completo para cuidados masculinos. Frete grátis. Entrega rápida. Comece hoje."</div><div class="copy-slot-note">Usar pelo menos 3 ângulos distintos: funcional, emocional e prova social.</div></div></div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">YouTube Bumper (6s)</span><span class="copy-slot-limit">Roteiro completo em 6 segundos</span></div><div class="copy-slot-body"><div class="copy-slot-example">"Homenz Digital-Core. Resultado real. Todo dia."</div><div class="copy-slot-note">Mensagem única — sem sub-mensagem. Brand statement puro.</div></div></div>
+    </div>
+
+    <!-- SEARCH -->
+    <div>
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#4ade80;margin-bottom:12px;display:flex;align-items:center;gap:8px"><span style="width:16px;height:1px;background:#34A853;display:inline-block"></span>🔴 Google Search</div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">RSA Headlines (15 opções)</span><span class="copy-slot-limit">30 caracteres cada</span></div><div class="copy-slot-body"><div class="copy-slot-example">"Skincare Masculino Top" · "Rotina Digital-Core" · "Homenz: Pele + Confiança" · "Cuidados Masculinos Reais" · "Kit Facial Homenz"</div><div class="copy-slot-note">Usar todas as 15 opções — Google testa automaticamente as melhores combinações.</div></div></div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">RSA Descrições (4 opções)</span><span class="copy-slot-limit">90 caracteres cada</span></div><div class="copy-slot-body"><div class="copy-slot-example">"Kit completo de cuidados masculinos com entrega rápida. Frete grátis acima de R$150."</div><div class="copy-slot-note">Pelo menos 3 descrições distintas — variar benefício funcional, emocional e promo.</div></div></div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">Sitelinks (mín. 4)</span><span class="copy-slot-limit">25 car. título · 35 car./linha desc.</span></div><div class="copy-slot-body"><div class="copy-slot-example">"Kit Facial" · "Hidratante" · "Protetor Solar" · "Ver Linha Completa"</div><div class="copy-slot-note">2 linhas de descrição por sitelink — aparecem em formatos expandidos de alto CTR.</div></div></div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">Callout Extensions (mín. 4)</span><span class="copy-slot-limit">25 caracteres cada</span></div><div class="copy-slot-body"><div class="copy-slot-example">"Frete Grátis" · "Troca Fácil" · "Entrega em 24h" · "Pagamento Parcelado"</div><div class="copy-slot-note">Benefícios funcionais diretos — máx 10 callouts por campanha.</div></div></div>
+    </div>
+
+    <!-- PROGRAMÁTICA -->
+    <div>
+      <div style="font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a78bfa;margin-bottom:12px;display:flex;align-items:center;gap:8px"><span style="width:16px;height:1px;background:#8b5cf6;display:inline-block"></span>🟣 Programática</div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">Native — Título</span><span class="copy-slot-limit">25 caracteres</span></div><div class="copy-slot-body"><div class="copy-slot-example">"A rotina que os homens reais usam"</div><div class="copy-slot-note">Tom editorial — não promocional. Deve parecer conteúdo, não anúncio.</div></div></div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">Native — Corpo</span><span class="copy-slot-limit">90 caracteres</span></div><div class="copy-slot-body"><div class="copy-slot-example">"Digital-Core foi desenvolvido para quem quer resultado sem complicação. Pele limpa em 30 dias."</div><div class="copy-slot-note">Narrativa de benefício — evitar linguagem de anúncio direto.</div></div></div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">Banner — Headline</span><span class="copy-slot-limit">30 caracteres</span></div><div class="copy-slot-body"><div class="copy-slot-example">"Pele Limpa. Sem Complicação."</div><div class="copy-slot-note">Legível em tamanhos pequenos — evitar fontes finas. Alto contraste obrigatório.</div></div></div>
+      <div class="copy-slot"><div class="copy-slot-header"><span class="copy-slot-name">Banner — CTA</span><span class="copy-slot-limit">15 caracteres</span></div><div class="copy-slot-body"><div class="copy-slot-example">"Conheça" · "Compre" · "Saiba Mais"</div><div class="copy-slot-note">Botão contrastante — alto destaque visual em relação ao fundo do banner.</div></div></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════ DIRETRIZES CRIATIVAS ════ -->
+<section id="criativo" class="section">
+  <div class="page-header">
+    <div class="page-eyebrow">Desdobramento Criativo · Brand</div>
+    <div class="page-title">Diretrizes<br>de Produção</div>
+    <div class="page-desc">Orientações criativas para a agência de produção. Linha Digital-Core da Homenz — tom, formatos prioritários e regras de criação.</div>
+  </div>
+
+  <!-- Tom de Voz -->
+  <div class="data-card" style="margin-bottom:24px">
+    <div class="data-card-header"><div class="data-card-title">Tom de Voz — Digital-Core</div></div>
+    <div style="padding:20px 24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px">
+      <div style="background:var(--bg3);border-radius:2px;padding:16px;border-top:2px solid var(--accent)">
+        <div style="font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:var(--lime);margin-bottom:8px">É</div>
+        <div style="font-size:12.5px;color:var(--text);line-height:1.7">Direto e confiante<br>Empoderador masculino<br>Benefit-first<br>Resultado-orientado<br>Autêntico e real</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:2px;padding:16px;border-top:2px solid #ef4444">
+        <div style="font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#f87171;margin-bottom:8px">Não É</div>
+        <div style="font-size:12.5px;color:var(--text);line-height:1.7">Agressivo ou machista<br>Excessivamente vanidoso<br>Técnico sem contexto<br>Genérico ou sem POV<br>Modelos irreais</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:2px;padding:16px;border-top:2px solid #4285F4">
+        <div style="font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.12em;color:#60a5fa;margin-bottom:8px">Associação Digital-Core</div>
+        <div style="font-size:12.5px;color:var(--text);line-height:1.7">Alta performance<br>Produtividade<br>Consistência de rotina<br>Resultado comprovado<br>Homem urbano real</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formatos prioritários por canal -->
+  <div class="data-card" style="margin-bottom:24px">
+    <div class="data-card-header"><div class="data-card-title">Prioridade de Produção por Canal</div></div>
+    <div class="table-scroll">
+    <table class="dt">
+      <thead><tr><th>Canal</th><th>Formato #1 (produzir primeiro)</th><th>Volume mínimo</th><th>Renovação</th><th>Observação</th></tr></thead>
+      <tbody>
+        <tr><td><span style="color:#1877F2;font-weight:700">Meta</span></td><td class="td-label">Reels 9:16 · 15–30s</td><td class="td-mono">4 vídeos</td><td class="td-mono">14 dias</td><td class="td-small">Hook primeiros 3s é crítico — testar 2 ângulos diferentes</td></tr>
+        <tr><td><span style="color:#e8e8ec;font-weight:700">TikTok</span></td><td class="td-label">In-Feed UGC 9:16 · 15–30s</td><td class="td-mono">5 vídeos</td><td class="td-mono">7–10 dias</td><td class="td-small">Deve parecer orgânico — evitar produção polida demais</td></tr>
+        <tr><td><span style="color:#4285F4;font-weight:700">Google PMax</span></td><td class="td-label">300×250 + Responsive assets</td><td class="td-mono">1 kit completo</td><td class="td-mono">30 dias</td><td class="td-small">Fornecer todos os slots do asset group antes do go-live</td></tr>
+        <tr><td><span style="color:#34A853;font-weight:700">Google Search</span></td><td class="td-label">RSA + extensões obrigatórias</td><td class="td-mono">15 headlines / 4 desc.</td><td class="td-mono">30 dias</td><td class="td-small">Sem assets visuais necessários — apenas copy</td></tr>
+        <tr><td><span style="color:#8b5cf6;font-weight:700">Programática</span></td><td class="td-label">300×250 + 728×90 + 320×50</td><td class="td-mono">Kit IAB básico</td><td class="td-mono">21 dias</td><td class="td-small">HTML5 animado preferencial — fallback estático obrigatório</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <!-- Regras técnicas -->
+  <div class="data-card" style="margin-bottom:24px">
+    <div class="data-card-header"><div class="data-card-title">Regras Técnicas de Produção</div></div>
+    <div style="padding:20px 24px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div style="background:var(--bg3);border-radius:2px;padding:16px">
+        <div style="font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);margin-bottom:10px">Vídeo</div>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--text)">
+          <div style="display:flex;gap:8px"><span style="color:#4ade80">✓</span>Mobile-first: sempre entregar 9:16 primeiro</div>
+          <div style="display:flex;gap:8px"><span style="color:#4ade80">✓</span>Hook de impacto nos primeiros 3s</div>
+          <div style="display:flex;gap:8px"><span style="color:#4ade80">✓</span>Copy visual no vídeo (sem som no autoplay)</div>
+          <div style="display:flex;gap:8px"><span style="color:#4ade80">✓</span>CTA verbal + visual nos últimos 5s</div>
+          <div style="display:flex;gap:8px"><span style="color:#f87171">✕</span>Evitar logos no centro do frame (safe zone)</div>
+          <div style="display:flex;gap:8px"><span style="color:#f87171">✕</span>Não usar música com copyright sem licença</div>
+        </div>
+      </div>
+      <div style="background:var(--bg3);border-radius:2px;padding:16px">
+        <div style="font-family:var(--font-mono);font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);margin-bottom:10px">Estático / Banner</div>
+        <div style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--text)">
+          <div style="display:flex;gap:8px"><span style="color:#4ade80">✓</span>Alto contraste — legível em qualquer fundo</div>
+          <div style="display:flex;gap:8px"><span style="color:#4ade80">✓</span>Logo sempre visível — canto superior ou inferior</div>
+          <div style="display:flex;gap:8px"><span style="color:#4ade80">✓</span>CTA em botão de cor contrastante</div>
+          <div style="display:flex;gap:8px"><span style="color:#4ade80">✓</span>Fallback estático para todo HTML5</div>
+          <div style="display:flex;gap:8px"><span style="color:#f87171">✕</span>Texto: máx 20% da área (regra Meta)</div>
+          <div style="display:flex;gap:8px"><span style="color:#f87171">✕</span>Não exceder 150KB por banner (Display)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hooks -->
+  <div class="data-card">
+    <div class="data-card-header"><div class="data-card-title">Hooks Recomendados — Digital-Core</div></div>
+    <div style="padding:20px 24px;display:flex;flex-direction:column;gap:10px">
+      <div style="background:var(--bg3);border-radius:1px;padding:12px 16px;border-left:3px solid var(--accent)">
+        <div style="font-size:11px;font-family:var(--font-mono);color:var(--text3);margin-bottom:4px">Identificação · TOF</div>
+        <div style="font-size:13px;color:var(--white);font-weight:500">"Se você ainda não tem uma rotina de cuidados..."</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:1px;padding:12px 16px;border-left:3px solid var(--accent)">
+        <div style="font-size:11px;font-family:var(--font-mono);color:var(--text3);margin-bottom:4px">Curiosidade · TOF/MOF</div>
+        <div style="font-size:13px;color:var(--white);font-weight:500">"O que os homens que se cuidam usam todo dia?"</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:1px;padding:12px 16px;border-left:3px solid var(--accent)">
+        <div style="font-size:11px;font-family:var(--font-mono);color:var(--text3);margin-bottom:4px">Prova Social · MOF</div>
+        <div style="font-size:13px;color:var(--white);font-weight:500">"Testei a linha Digital-Core por 30 dias — resultado real:"</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:1px;padding:12px 16px;border-left:3px solid var(--accent)">
+        <div style="font-size:11px;font-family:var(--font-mono);color:var(--text3);margin-bottom:4px">Urgência / Conversão · BOF</div>
+        <div style="font-size:13px;color:var(--white);font-weight:500">"Kit Digital-Core com frete grátis — só hoje"</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:1px;padding:12px 16px;border-left:3px solid var(--accent)">
+        <div style="font-size:11px;font-family:var(--font-mono);color:var(--text3);margin-bottom:4px">Performance · MOF/BOF</div>
+        <div style="font-size:13px;color:var(--white);font-weight:500">"Pele limpa não é sorte. É consistência. Digital-Core."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<script>
+
+const CL_DATA = [
+  {g:"TRACKING & PIXEL"},
+  {item:"Meta Pixel instalado e disparando",desc:"Meta Pixel Helper: PageView + ViewContent + AddToCart + Purchase ativos",resp:"Time Tech",prazo:"D-7",block:true,status:"pendente"},
+  {item:"Meta CAPI configurado",desc:"Deduplicação browser+server. Match Quality Score > 6",resp:"Time Tech",prazo:"D-7",block:true,status:"pendente"},
+  {item:"Google Tag instalado",desc:"Tag Assistant: tag base disparando em todas as páginas",resp:"Time Tech",prazo:"D-7",block:true,status:"pendente"},
+  {item:"Conversão de compra no Google Ads",desc:"Evento Purchase com valor dinâmico — necessário para PMax tCPA/tROAS",resp:"Time Tech",prazo:"D-7",block:true,status:"pendente"},
+  {item:"GA4 recebendo eventos de e-commerce",desc:"purchase, add_to_cart, view_item — validar no GA4 Debug View",resp:"Time Tech",prazo:"D-5",block:true,status:"pendente"},
+  {item:"UTMs padronizadas definidas",desc:"Estrutura conforme aba UTM Framework atualizada",resp:"Media Buyer",prazo:"D-5",block:true,status:"pendente"},
+  {item:"Teste end-to-end realizado",desc:"Simular compra completa e verificar todos os eventos",resp:"Time Tech",prazo:"D-3",block:true,status:"pendente"},
+  {g:"CONTAS & ACESSOS"},
+  {item:"Meta Business Manager configurado",desc:"Ad Account, Pixel e Catálogo vinculados ao BM correto",resp:"Media Buyer",prazo:"D-10",block:true,status:"pendente"},
+  {item:"Catálogo de produtos ativo no Meta",desc:"Produtos Digital-Core com preço, imagem e URL corretos",resp:"E-commerce",prazo:"D-7",block:true,status:"pendente"},
+  {item:"Google Ads conta verificada",desc:"Billing configurado, limites de crédito aprovados",resp:"Media Buyer",prazo:"D-10",block:true,status:"pendente"},
+  {item:"Acesso ao TikTok Ads Manager",desc:"Business Center, pixel TikTok e conta de anúncios ativos",resp:"Media Buyer",prazo:"D-7",block:true,status:"pendente"},
+  {item:"DSP programática ativa",desc:"Conta criada, deals negociados, brand safety configurado",resp:"Media Buyer",prazo:"D-10",block:true,status:"pendente"},
+  {item:"Perfis sociais verificados",desc:"Instagram e Facebook Business verificados",resp:"Social",prazo:"D-10",block:false,status:"pendente"},
+  {g:"LANDING PAGE & DESTINO"},
+  {item:"LP Digital-Core ao ar",desc:"Página dedicada linha Digital-Core — não homepage. Copy alinhada aos ads",resp:"Time Digital",prazo:"D-5",block:true,status:"pendente"},
+  {item:"LP mobile-first validada",desc:"iOS + Android: velocidade < 3s, CTA above the fold, formulário funcional",resp:"Time Digital",prazo:"D-5",block:true,status:"pendente"},
+  {item:"Page Speed > 70",desc:"Core Web Vitals no verde — impacta Quality Score e conversão",resp:"Time Digital",prazo:"D-5",block:false,status:"pendente"},
+  {item:"URL de destino por canal",desc:"URLs distintas por canal via UTMs para análise no GA4",resp:"Media Buyer",prazo:"D-3",block:true,status:"pendente"},
+  {item:"Fluxo de checkout testado",desc:"Simular compra do clique até confirmação de pedido sem erros",resp:"E-commerce",prazo:"D-3",block:true,status:"pendente"},
+  {g:"CRIATIVOS"},
+  {item:"Batch Meta pronto (mín. 4 vídeos)",desc:"Reels 9:16 + Stories + Feed 1:1 — aprovados e em conformidade com specs",resp:"Agência Criativa",prazo:"D-3",block:true,status:"pendente"},
+  {item:"Batch TikTok pronto (mín. 5 vídeos)",desc:"In-Feed UGC 9:16 — criadores aprovados, conteúdo nativo",resp:"Agência Criativa",prazo:"D-3",block:true,status:"pendente"},
+  {item:"Kit banners Display entregue",desc:"300×250 + 728×90 + 320×50 — HTML5 + fallback estático",resp:"Agência Criativa",prazo:"D-3",block:true,status:"pendente"},
+  {item:"Assets PMax Responsive completos",desc:"5 headlines + 5 desc + long headline + logo + imagem",resp:"Media Buyer",prazo:"D-3",block:true,status:"pendente"},
+  {item:"Copy RSA Search finalizada",desc:"15 headlines + 4 descrições + extensões (sitelinks, callouts, snippets)",resp:"Media Buyer",prazo:"D-3",block:true,status:"pendente"},
+  {item:"Criativos aprovados pelo cliente",desc:"Sign-off formal antes de subir — evitar pausas pós-go-live",resp:"CMO",prazo:"D-1",block:true,status:"pendente"},
+  {g:"CONFIGURAÇÃO DE CAMPANHAS"},
+  {item:"Estrutura Meta criada",desc:"5 campanhas (DG-01, DG-02, CV-01, CV-02, ASC+) configuradas",resp:"Media Buyer",prazo:"D-2",block:true,status:"pendente"},
+  {item:"PMax: brand exclusion",desc:"Lista negativa de branded terms antes de subir PMax",resp:"Media Buyer",prazo:"D-2",block:true,status:"pendente"},
+  {item:"PMax: URL expansion desligada",desc:"final URL expansion = off nas primeiras semanas",resp:"Media Buyer",prazo:"D-2",block:true,status:"pendente"},
+  {item:"Search: estrutura SKAG",desc:"4 campanhas (S-01 a S-04) — max 5 KWs por ad group",resp:"Media Buyer",prazo:"D-2",block:true,status:"pendente"},
+  {item:"Negative keyword list compartilhada",desc:"Lista negativa entre PMax e Search em todas as campanhas Google",resp:"Media Buyer",prazo:"D-2",block:true,status:"pendente"},
+  {item:"Audience signals PMax configurados",desc:"Compradores históricos + CRM + visitantes site carregados",resp:"Media Buyer",prazo:"D-2",block:true,status:"pendente"},
+  {item:"TikTok: Spark Ads autorizados",desc:"Autorização do criador confirmada na plataforma",resp:"Media Buyer",prazo:"D-2",block:false,status:"pendente"},
+  {item:"Programática: brand safety",desc:"Whitelist + exclusão de categorias + IAS/DV ativo",resp:"Media Buyer",prazo:"D-2",block:true,status:"pendente"},
+  {g:"ATRIBUIÇÃO & METAS"},
+  {item:"Modelo de atribuição definido",desc:"Data-Driven (Google) + 7-day click/1-day view (Meta) documentados",resp:"CMO",prazo:"D-5",block:true,status:"pendente"},
+  {item:"Janelas de conversão configuradas",desc:"Google: 30d/1d. Meta: 7d/1d. Programática: 1d click only",resp:"Media Buyer",prazo:"D-2",block:true,status:"pendente"},
+  {item:"tCPA-alvo definido",desc:"Valor numérico baseado em ticket médio e margem — ver Metas Mês 1",resp:"CMO",prazo:"D-5",block:true,status:"pendente"},
+  {item:"Dashboard de monitoramento",desc:"Looker Studio ou planilha de acompanhamento diário",resp:"Media Buyer",prazo:"D-1",block:false,status:"pendente"},
+  {item:"Cadência de relatório definida",desc:"Diário (pacing) + Semanal (performance) + Mensal (resultados)",resp:"CMO",prazo:"D-3",block:false,status:"pendente"},
+  {g:"OPERACIONAL"},
+  {item:"Budget aprovado e liberado",desc:"R$ 65.000 bruto — billing configurado em todas as plataformas",resp:"CMO / Financeiro",prazo:"D-10",block:true,status:"pendente"},
+  {item:"Calendário de pausas mapeado",desc:"Datas que afetam veiculação (manutenção, promoções, estoque)",resp:"CMO",prazo:"D-5",block:false,status:"pendente"},
+  {item:"Plano de contingência criativa",desc:"Criativos de backup caso batch seja reprovado pela plataforma",resp:"Agência Criativa",prazo:"D-1",block:false,status:"pendente"},
+  {item:"Reunião de kickoff realizada",desc:"CMO + media buyer + agência alinhados — todos leram este documento",resp:"CMO",prazo:"D-1",block:true,status:"pendente"},
+];
+const ST_CYCLE=['pendente','andamento','verde'];
+const ST_LBL={verde:'✅ Concluído',andamento:'⚠️ Em Andamento',pendente:'🔴 Pendente'};
+const ST_CLS={verde:'cl-verde',andamento:'cl-andamento',pendente:'cl-pendente'};
+let clState = CL_DATA.map(r=>({...r}));
+
+function renderChecklist(){
+  const body=document.getElementById('checklist-body');
+  if(!body)return;
+  body.innerHTML='';
+  let v=0,a=0,p=0,tot=0;
+  clState.forEach((r,i)=>{
+    if(r.g){
+      const d=document.createElement('div');
+      d.className='checklist-group-header';
+      d.textContent='  ●  '+r.g;
+      body.appendChild(d);return;
+    }
+    tot++;
+    if(r.status==='verde')v++;
+    else if(r.status==='andamento')a++;
+    else p++;
+    const row=document.createElement('div');
+    row.className='checklist-row';
+    row.innerHTML=`
+      <div class="checklist-cell" style="justify-content:center">
+        <span class="cl-status ${ST_CLS[r.status]}" onclick="cycleStatus(${i})" title="Clique para alterar">${ST_LBL[r.status]}</span>
+      </div>
+      <div class="checklist-cell" style="flex-direction:column;align-items:flex-start;gap:3px">
+        <div class="checklist-item-name">${r.item}</div>
+        <div class="checklist-item-desc">${r.desc}</div>
+      </div>
+      <div class="checklist-cell" style="font-size:11.5px;color:var(--text2)">${r.resp}</div>
+      <div class="checklist-cell" style="font-family:var(--font-mono);font-size:11px;color:var(--lime);justify-content:center">${r.prazo}</div>
+      <div class="checklist-cell" style="justify-content:center">${r.block?'<span class="cl-block">BLOQUEADOR</span>':'<span class="cl-noblock">N&atilde;o</span>'}</div>
+      <div class="checklist-cell" style="font-size:11px;color:var(--text3);font-style:italic"></div>
+    `;
+    body.appendChild(row);
+  });
+  const pct=Math.round((v/tot)*100);
+  const pb=document.getElementById('progress-bar');
+  const ppct=document.getElementById('progress-pct');
+  const pbdg=document.getElementById('progress-badge');
+  if(pb)pb.style.width=pct+'%';
+  if(ppct)ppct.textContent=pct+'%';
+  if(pbdg){pbdg.textContent=v+' / '+tot+' concluídos';pbdg.className=v===tot?'badge badge-green':v>tot/2?'badge badge-amber':'badge badge-red';}
+  const cv=document.getElementById('cnt-verde');
+  const ca=document.getElementById('cnt-and');
+  const cp=document.getElementById('cnt-pend');
+  if(cv)cv.textContent=v;if(ca)ca.textContent=a;if(cp)cp.textContent=p;
+}
+function cycleStatus(i){
+  const cur=ST_CYCLE.indexOf(clState[i].status);
+  clState[i].status=ST_CYCLE[(cur+1)%3];
+  renderChecklist();
+}
+window.addEventListener('load',renderChecklist);
+
+// Navigation
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+
+  document.querySelectorAll('.nav-item, .nav-channel-item').forEach(el => el.classList.remove('active'));
+
+  const channelMap = {
+    meta:'meta',tiktok:'tiktok',pmax:'pmax',search:'search',prog:'prog'
+  };
+  const allLinks = document.querySelectorAll('.nav-item, .nav-channel-item');
+  allLinks.forEach(el => {
+    const onclick = el.getAttribute('onclick') || '';
+    if (onclick.includes(`'${id}'`)) el.classList.add('active');
+  });
+
+  document.getElementById('main').scrollTop = 0;
+  window.scrollTo(0,0);
+}
+
+// Scroll top button
+window.addEventListener('scroll', () => {
+  document.getElementById('scrolltop').classList.toggle('show', window.scrollY > 200);
+});
+function scrollTop() { window.scrollTo({top:0,behavior:'smooth'}); }
+
+// Animate budget bars on load
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelectorAll('.budget-bar').forEach(bar => {
+      const w = bar.style.width;
+      bar.style.width = '0';
+      requestAnimationFrame(() => { bar.style.width = w; });
+    });
+  }, 200);
+});
+</script>
+</body>
+</html>
